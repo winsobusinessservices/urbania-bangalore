@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+.input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid #d8d5cc;
+  background: transparent;
+  color: #17352d;
+  font-size: 13px;
+  outline: none;
+}
+
+@theme {
+  --color-ink: #10231e;
+  --color-paper: #f4f1ea;
+  --color-gold: #c9a469;
+  --color-muted: #67716c;
+  --color-line: #d8d5cc;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f4f1ea;
+  color: #10231e;
+  font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 67px);
+  line-height: 1.04;
+  letter-spacing: -1.7px;
+}
+
+h1 em,
+h2 em {
+  color: #c9a469;
+  font-weight: 500;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}

@@ -1,0 +1,309 @@
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  Menu,
+  Phone,
+  X,
+  LayoutDashboard,
+  CalendarDays,
+  CarFront,
+  Settings,
+  Images,
+  MapPinned,
+  MessageSquare,
+  Wrench,
+  LogOut,
+  PhoneCall,
+} from "lucide-react";
+import { useState, useEffect } from "react";
+import { useUser } from "../context/UserContext";
+import { phoneNumber } from "../data";
+
+export function Layout() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { user, isAdmin, logout } = useUser();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 w-full text-white z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#10231e]/85 backdrop-blur-md shadow-md"
+            : "bg-[#10231e]"
+        }`}
+      >
+        <nav className="w-[min(1180px,calc(100%-48px))] mx-auto h-[84px] flex items-center justify-between relative">
+          <Link
+            className="text-[18px] tracking-[3px] no-underline text-inherit font-semibold flex flex-col items-center"
+            to="/"
+          >
+            <img src="logo2.png" alt="" className="h-12 w-fit rounded-xl" />
+            <pre className="m-0 font-inherit">
+              <i className="font-['Playfair_Display',serif] font-medium tracking-[1px] not-italic mr-2">
+                Urbania
+              </i>
+              BANGALORE
+            </pre>
+          </Link>
+          <button
+            className="bg-transparent border-0 text-white md:hidden cursor-pointer"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+          <div
+            className={
+              open
+                ? "flex absolute z-[6] top-[70px] left-0 w-full bg-[#11231ef2] px-[25px] py-[20px] flex-col items-start gap-[19px] md:static md:flex-row md:w-auto md:bg-transparent md:px-0 md:py-0 md:items-center md:gap-[29px]"
+                : "hidden md:flex items-center gap-[29px]"
+            }
+          >
+            <NavLink
+              end
+              to="/"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Home
+            </NavLink>
+            <NavLink
+              to="/fleet"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Fleet
+            </NavLink>
+            <NavLink
+              to="/places"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Places
+            </NavLink>
+            <NavLink
+              to="/services"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Services
+            </NavLink>
+            {/* <NavLink
+              to="/corporate"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Corporate
+            </NavLink> */}
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Contact
+            </NavLink>
+            {isAdmin && (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-[#c9a469] no-underline text-[12px]"
+                    : "text-white no-underline text-[12px]"
+                }
+              >
+                Admin
+              </NavLink>
+            )}
+            {/* {user ? (
+              <button
+                className="border-0 bg-transparent text-white text-[12px] cursor-pointer no-underline p-0"
+                onClick={logout}
+              >
+                Logout
+              </button>
+            ) : (
+              <NavLink
+                className="border-0 bg-transparent text-white text-[12px] cursor-pointer no-underline p-0"
+                to="/login"
+              >
+                Admin Login
+              </NavLink>
+            )} */}
+            <NavLink
+              className="bg-[#c9a469] text-[#10231e]! px-[16px] py-[10px] uppercase font-semibold tracking-[1px] no-underline text-[12px] hover:bg-[#b58b4c] transition-colors"
+              to="/contact"
+            >
+              Get Quote
+            </NavLink>
+          </div>
+        </nav>
+      </header>
+      <div className="pt-[84px]">
+        <Outlet />
+      </div>
+      <footer className="bg-[#0d1e1a]">
+        <div className="bg-[#e8e6de] text-[#10231e] text-center py-[29px]">
+          <div className="w-[min(1180px,calc(100%-48px))] mx-auto">
+            <b className="font-['DM_Sans',sans-serif] font-semibold text-[13px] uppercase tracking-[2px]">
+              Our Promise
+            </b>
+            <p className="font-['Playfair_Display',serif] font-medium text-[19px] leading-[1.5] max-w-[940px] mx-auto mt-[12px] m-0">
+              “India's most refined group transportation service. We sit at the
+              intersection of premium automotive aesthetics and Indian
+              hospitality — regal, trustworthy, and aspirational.”
+            </p>
+          </div>
+        </div>
+        <div className="w-[min(1180px,calc(100%-48px))] mx-auto grid grid-cols-[1.5fr_repeat(3,1fr)] max-md:grid-cols-[1fr_1fr] gap-[35px] pb-[50px] pt-[55px]">
+          <div className="flex flex-col gap-[9px]">
+            <Link
+              className="text-[18px] tracking-[3px] no-underline text-inherit font-semibold text-white"
+              to="/"
+            >
+              <i className="font-['Playfair_Display',serif] font-medium tracking-[1px] not-italic">
+                URBANIA
+              </i>{" "}
+              BANGALORE
+            </Link>
+            <p className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline m-0">
+              Bangalore's most trusted luxury van rental — Force Urbania & Tempo
+              Traveller for every occasion.
+            </p>
+          </div>
+          <div className="flex flex-col gap-[9px]">
+            <b className="font-['Playfair_Display',serif] font-medium text-[17px] text-[#e4e7df] mb-[7px]">
+              Quick Links
+            </b>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/"
+            >
+              › Home
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/fleet"
+            >
+              › Fleet
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/places"
+            >
+              › Places
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/services"
+            >
+              › Services
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/contact"
+            >
+              › Contact
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="/admin"
+            >
+              › Admin
+            </a>
+          </div>
+          <div className="flex flex-col gap-[9px]">
+            <b className="font-['Playfair_Display',serif] font-medium text-[17px] text-[#e4e7df] mb-[7px]">
+              Services
+            </b>
+            <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
+              › Airport Transfers
+            </span>
+            <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
+              › Corporate Travel
+            </span>
+            <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
+              › Wedding Transport
+            </span>
+            <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
+              › Outstation Tours
+            </span>
+          </div>
+          <div className="flex flex-col gap-[9px]">
+            <b className="font-['Playfair_Display',serif] font-medium text-[17px] text-[#e4e7df] mb-[7px]">
+              Contact Us
+            </b>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="tel:+919740371016"
+            >
+              {phoneNumber}
+            </a>
+            <a
+              className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
+              href="mailto:info@savariurbania.com"
+            >
+              info@urbaniabangalore.com
+            </a>
+            <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
+              Bangalore, Karnataka, India
+            </span>
+          </div>
+        </div>
+        <div className="w-[min(1180px,calc(100%-48px))] mx-auto flex gap-[30px] text-[#9fa8a4] text-[11px] pt-[20px] pb-[20px] border-t border-[#ffffff1f]">
+          © 2026 Urbania Bangalore. All rights reserved.
+          <span>Luxury · Comfort · Every Journey</span>
+        </div>
+      </footer>
+      <div className="fixed right-[22px] bottom-[22px] z-30 grid gap-[9px]">
+        <a
+          className="w-[43px] h-[43px] rounded-full bg-[#209e5e] text-white grid place-items-center no-underline text-[19px] shadow-[0_6px_16px_#0003]"
+          href={"https://wa.me/" + phoneNumber.slice(3)}
+          aria-label="WhatsApp"
+        >
+          <img
+            width="25"
+            height="25"
+            src="https://img.icons8.com/color/48/whatsapp--v1.png"
+            alt="whatsapp--v1"
+          />
+        </a>
+        <a
+          className="w-[43px] h-[43px] rounded-full bg-[#173c33] text-white grid place-items-center no-underline text-[19px] shadow-[0_6px_16px_#0003]"
+          href={"tel:+" + phoneNumber.slice(3)}
+          aria-label="Call"
+        >
+          <PhoneCall size={15} />
+        </a>
+      </div>
+    </>
+  );
+}

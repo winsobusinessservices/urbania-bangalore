@@ -1,0 +1,106 @@
+import { Link, useParams } from "react-router-dom";
+import { Eyebrow } from "../components/ui/Eyebrow";
+import { Wrap } from "../components/ui/Wrap";
+import { phoneNumber } from "../data";
+import { useState } from "react";
+import { useSiteData } from "../context/SiteDataContext";
+
+export function VehicleDetail() {
+  const { id } = useParams();
+  const { vehicles } = useSiteData();
+  const v = vehicles.find((vehicle) => String(vehicle.id) === id) || vehicles[0];
+  const images = v?.images || [];
+  const [active, setActive] = useState(0);
+
+  if (!v) return null;
+
+  return (
+    <main className="py-[100px] bg-[#f4f1ea]">
+      <Wrap>
+        <div
+          className="grid gap-[65px] items-center max-md:grid-cols-1 max-md:gap-[30px]"
+          style={{ gridTemplateColumns: "1.1fr 0.9fr" }}
+        >
+          {/* Gallery */}
+          <div>
+            <img
+              className="block w-full object-cover h-[430px] max-md:h-[310px] max-sm:h-[260px]"
+              src={images[active]}
+              alt={v.name}
+            />
+            <div className="flex gap-[9px] mt-[10px]">
+              {images.map((image, i) => (
+                <button
+                  className={`p-0 border-2 bg-none w-[76px] h-[58px] cursor-pointer max-sm:w-[61px] max-sm:h-[48px] ${active === i ? "border-[#c9a469]" : "border-transparent"}`}
+                  onClick={() => setActive(i)}
+                  key={image}
+                  aria-label={"View image " + (i + 1)}
+                >
+                  <img
+                    src={image}
+                    alt={v.name + " view " + (i + 1)}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+          {/* Info */}
+          <div>
+            <Eyebrow dark>{v.badge}</Eyebrow>
+            <h1 className="mb-[16px]">{v.name}</h1>
+            <p className="text-[#67716c] leading-[1.75] text-[14px]">
+              {v.description}
+            </p>
+            <div className="grid grid-cols-2 gap-[22px] border-t border-[#d8d5cc] pt-[20px] mt-[25px] max-sm:grid-cols-1">
+              <div>
+                <b className="block text-[12px] mb-[11px]">Amenities</b>
+                {[
+                  "Air-conditioned cabin",
+                  "Pushback seating",
+                  "Charging points",
+                ].map((a) => (
+                  <span
+                    key={a}
+                    className="block text-[12px] text-[#67716c] leading-[1.9]"
+                  >
+                    {a}
+                  </span>
+                ))}
+              </div>
+              <div>
+                <b className="block text-[12px] mb-[11px]">Ideal for</b>
+                {[
+                  "Corporate travel",
+                  "Family journeys",
+                  "Outstation tours",
+                ].map((a) => (
+                  <span
+                    key={a}
+                    className="block text-[12px] text-[#67716c] leading-[1.9]"
+                  >
+                    {a}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex gap-[13px] items-center flex-wrap mt-[28px]">
+              <a
+                className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]"
+                href={"https://wa.me/" + phoneNumber}
+              >
+                Book This Vehicle
+              </a>
+              <Link
+                className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-transparent border-current text-[#10231e]"
+                to="/fleet"
+              >
+                Back to Fleet
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Wrap>
+    </main>
+  );
+}

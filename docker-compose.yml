@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  backend:
+    build:
+      context: ./urbaniabangalore-back
+      dockerfile: Dockerfile
+    container_name: urbaniabangalore_backend
+    restart: always
+    ports:
+      - "8082:8080"
+    environment:
+      - DB_URL=${DB_URL}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - URBANIA_USEREMAIL=${URBANIA_USEREMAIL}
+      - URBANIA_PASSWORD=${URBANIA_PASSWORD}
+
+  frontend:
+    build:
+      context: ./urbaniabangalore-front
+      dockerfile: Dockerfile
+    container_name: urbaniabangalore_frontend
+    restart: always
+    ports:
+      - "3002:3000"
+    depends_on:
+      - backend
