@@ -197,154 +197,45 @@ public class DatabaseSeeder implements CommandLineRunner {
 
                 // 4. Seed Default Places
                 if (placeRepository.count() == 0) {
-                        placeRepository.save(Place.builder()
-                                        .name("Mysore")
-                                        .distance("145 km · 3 hr 15 min")
-                                        .image("https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=85")
-                                        .description("The cultural capital of Karnataka, famous for Mysore Palace, Chamundi Hills, bustling markets, and Brindavan Gardens.")
-                                        .highlights(new ArrayList<>(List.of("Mysore Palace", "Chamundi Hills",
-                                                        "Brindavan Gardens")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
+                        // Karnataka
+                        placeRepository.save(Place.builder().name("Coorg").description("The Scotland of India").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Raja%27s_Seat_View_Point.jpg/960px-Raja%27s_Seat_View_Point.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Mysore").description("City of Palaces").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Hampi").description("UNESCO World Heritage Site").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/960px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Chikmagalur").description("Coffee Land of Karnataka").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Chikmagalur%2C_India._%287793316622%29.jpg/960px-Chikmagalur%2C_India._%287793316622%29.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Gokarna").description("Pristine Beaches & Temples").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/d/dd/Delight_india.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Kabini").description("Wildlife Safari & Nature").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Kabani_River.jpg/960px-Kabani_River.jpg").status(PlaceStatus.ACTIVE).build());
 
-                        placeRepository.save(Place.builder()
-                                        .name("Coorg")
-                                        .distance("265 km · 5 hr 45 min")
-                                        .image("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=85")
-                                        .description("Known as the Scotland of India, Coorg is renowned for coffee plantations, waterfalls, and scenic hill views.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Abbey Falls", "Raja's Seat", "Coffee Estates")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
+                        // Tamil Nadu
+                        placeRepository.save(Place.builder().name("Ooty").description("Queen of Hill Stations").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/960px-Ooty_lake.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Kodaikanal").description("Princess of Hill Stations").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/960px-Boating_in_Kodaikanal_Lake_with_Mist.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Mahabalipuram").description("Ancient Temples & Beaches").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Madurai").description("The Temple City").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/960px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Rameswaram").description("Sacred Island").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/960px-Ramanathaswamy_temple7.JPG").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Kanyakumari").description("Southernmost Tip of India").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/RockMemorial.jpg/960px-RockMemorial.jpg").status(PlaceStatus.ACTIVE).build());
 
-                        placeRepository.save(Place.builder()
-                                        .name("Chikmagalur")
-                                        .distance("245 km · 5 hr")
-                                        .image("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85")
-                                        .description("A picturesque hill station surrounded by coffee plantations and home to Karnataka's highest peaks.")
-                                        .highlights(new ArrayList<>(List.of("Mullayanagiri", "Baba Budangiri",
-                                                        "Coffee Plantations")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
+                        // Kerala
+                        placeRepository.save(Place.builder().name("Munnar").description("Tea Gardens & Hills").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/960px-Munnar_Overview.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Alleppey").description("Backwaters & Houseboats").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/960px-Alappuzha_Boat_Beauty_W.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Wayanad").description("Nature & Waterfalls").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/960px-Blue%2C_Green_%26_White.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Kochi").description("Queen of the Arabian Sea").distance("").highlights(new ArrayList<>()).image("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/de/f0/eb/backwater-tourism.jpg?w=700&h=-1&s=1").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Thekkady").description("Periyar National Park").distance("").highlights(new ArrayList<>()).image("https://www.indiacinehub.gov.in/sites/default/files/styles/flexslider_full/public/2024-03/thekkady.jpg?itok=i7OdVLu-").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Varkala").description("Cliffs & Beaches").distance("").highlights(new ArrayList<>()).image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShsjK3_dufuSOZZV84ggbs7LdUg8hPH8KXH3zGeUUKqw&s=10").status(PlaceStatus.ACTIVE).build());
 
-                        placeRepository.save(Place.builder()
-                                        .name("Ooty")
-                                        .distance("270 km · 6 hr")
-                                        .image("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85")
-                                        .description("A charming hill station in the Nilgiris featuring tea estates, botanical gardens, and the famous toy train.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Botanical Garden", "Ooty Lake", "Toy Train")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
+                        // Andhra Pradesh
+                        placeRepository.save(Place.builder().name("Tirupati").description("Spiritual Capital").distance("").highlights(new ArrayList<>()).image("https://s7ap1.scene7.com/is/image/incredibleindia/2-sri-venkateswara-swamy-vaari-temple-2-attr-hero?qlt=82&ts=1742151008949").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Araku Valley").description("Scenic Hill Station").distance("").highlights(new ArrayList<>()).image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdtTr4LXR0tx_21cFbVS6gE9KRaba_Mm2IOt7RZ-kBCA&s=10").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Visakhapatnam").description("City of Destiny & Beaches").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/960px-What_is_Shipyard.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Srisailam").description("Jyotirlinga & Nature").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Srisailam.jpg/960px-Srisailam.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Gandikota").description("The Grand Canyon of India").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Indian_Grand_Canyon_Sudhakar_Bichali.jpg/960px-Indian_Grand_Canyon_Sudhakar_Bichali.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Papikondalu").description("Godavari River Gorge").distance("").highlights(new ArrayList<>()).image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdkMYfPCPJtJmkXACiTlsGVZXVxWedz2-1y3Z52NA8pg&s=10").status(PlaceStatus.ACTIVE).build());
 
-                        placeRepository.save(Place.builder()
-                                        .name("Wayanad")
-                                        .distance("275 km · 6 hr")
-                                        .image("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85")
-                                        .description("Kerala's lush hill district known for caves, waterfalls, wildlife sanctuaries, and spice plantations.")
-                                        .highlights(new ArrayList<>(List.of("Edakkal Caves", "Soochipara Falls",
-                                                        "Banasura Sagar Dam")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Sakleshpur")
-                                        .distance("220 km · 4 hr 45 min")
-                                        .image("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85")
-                                        .description("A peaceful hill retreat surrounded by coffee plantations, rolling hills, and trekking trails.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Manjarabad Fort", "Bisle Ghat", "Coffee Estates")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Kabini")
-                                        .distance("215 km · 4 hr 45 min")
-                                        .image("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=85")
-                                        .description("A premier wildlife destination offering river safaris, jungle lodges, and sightings of elephants and tigers.")
-                                        .highlights(new ArrayList<>(List.of("Kabini Safari", "Nagarhole National Park",
-                                                        "Boat Safari")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Nandi Hills")
-                                        .distance("60 km · 1 hr 30 min")
-                                        .image("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=85")
-                                        .description("A favorite sunrise destination near Bangalore offering panoramic views, cycling routes, and pleasant weather.")
-                                        .highlights(new ArrayList<>(List.of("Sunrise Point", "Tipu's Drop", "Cycling")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Hampi")
-                                        .distance("340 km · 6 hr 45 min")
-                                        .image("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=85")
-                                        .description("A UNESCO World Heritage Site featuring magnificent Vijayanagara ruins, temples, and giant boulder landscapes.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Virupaksha Temple", "Stone Chariot", "Matanga Hill")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Yelagiri")
-                                        .distance("160 km · 3 hr 30 min")
-                                        .image("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=85")
-                                        .description("A quiet hill station in Tamil Nadu ideal for trekking, boating, and family getaways.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Punganoor Lake", "Swamimalai Trek", "Nature Park")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Yercaud")
-                                        .distance("230 km · 4 hr 45 min")
-                                        .image("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=85")
-                                        .description("A serene hill station in the Shevaroy Hills known for coffee plantations and scenic viewpoints.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("Yercaud Lake", "Lady's Seat", "Pagoda Point")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Lepakshi")
-                                        .distance("125 km · 2 hr 30 min")
-                                        .image("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=85")
-                                        .description("A historic temple town famous for its hanging pillar, exquisite Vijayanagara architecture, and giant Nandi statue.")
-                                        .highlights(new ArrayList<>(List.of("Veerabhadra Temple", "Hanging Pillar",
-                                                        "Monolithic Nandi")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Shivanasamudra")
-                                        .distance("135 km · 3 hr")
-                                        .image("https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=85")
-                                        .description("Home to the spectacular Gaganachukki and Bharachukki waterfalls on the River Kaveri.")
-                                        .highlights(new ArrayList<>(List.of("Gaganachukki Falls", "Bharachukki Falls",
-                                                        "Viewpoints")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("BR Hills")
-                                        .distance("180 km · 4 hr")
-                                        .image("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85")
-                                        .description("A scenic wildlife and pilgrimage destination where the Western and Eastern Ghats meet.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("BRT Wildlife Sanctuary", "Temple", "Nature Trails")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
-
-                        placeRepository.save(Place.builder()
-                                        .name("Horsley Hills")
-                                        .distance("155 km · 3 hr 30 min")
-                                        .image("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85")
-                                        .description("A tranquil hill station in Andhra Pradesh offering cool weather, viewpoints, and adventure activities.")
-                                        .highlights(new ArrayList<>(
-                                                        List.of("View Point", "Gali Bandalu", "Adventure Park")))
-                                        .status(PlaceStatus.ACTIVE)
-                                        .build());
+                        // Goa
+                        placeRepository.save(Place.builder().name("North Goa Beaches").description("Baga, Calangute, Anjuna").distance("").highlights(new ArrayList<>()).image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7oLyNb68-jZP4R8U55LnP9FuZYZ7prY6E7eEVR7iSyw&s=10").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("South Goa Beaches").description("Palolem, Colva, Benaulim").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/960px-Palolem_Beach%2C_South_Goa.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Dudhsagar").description("Majestic Cascades").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Doodhsagar_Fall.jpg/960px-Doodhsagar_Fall.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Old Goa").description("Historic Churches & Architecture").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/960px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Fort Aguada").description("17th-Century Portuguese Fort").distance("").highlights(new ArrayList<>()).image("https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Fort_aguada.jpg/960px-Fort_aguada.jpg").status(PlaceStatus.ACTIVE).build());
+                        placeRepository.save(Place.builder().name("Spice Plantations").description("Nature & Culture Tour").distance("").highlights(new ArrayList<>()).image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDG_KRk-dTezsylFUqEmdboxbVnj8AT_hhmhf5JOeGlQ&s=10").status(PlaceStatus.ACTIVE).build());
 
                         System.out.println(">>> Seeded initial places");
                 }
