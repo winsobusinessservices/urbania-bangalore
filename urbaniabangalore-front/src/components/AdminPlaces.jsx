@@ -147,7 +147,7 @@ export function AdminPlaces() {
               <span className="text-[10px] text-[#4a7a62] uppercase">
                 {place.status}
               </span>
-              <h2 className="text-[23px] my-[6px]">{place.name}</h2>
+              <h3 className="text-4xl my-[6px]">{place.name}</h3>
               <p className="text-[11px] text-[#67716c]">{place.distance}</p>
               <p className="text-[12px] text-[#67716c] leading-[1.6]">
                 {place.description}

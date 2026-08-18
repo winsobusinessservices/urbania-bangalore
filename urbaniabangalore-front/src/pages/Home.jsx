@@ -30,7 +30,7 @@ const phone = "+919740371016";
 
 export function Home() {
   const { vehicles, places, services } = useSiteData();
-  const featuredVehicle = vehicles[1] || vehicles[0];
+  const featuredVehicle = vehicles[0] || vehicles[0];
   const serviceIcons = { Plane, Building2, Heart, Route: RouteIcon };
   return (
     <main id="home" className="relative">

@@ -160,7 +160,7 @@ export function AdminVehicles() {
               <span className="text-[10px] text-[#9a7340] uppercase">
                 {vehicle.badge || vehicle.type}
               </span>
-              <h2 className="text-[23px] my-[6px]">{vehicle.name}</h2>
+              <h3 className="text-4xl my-[6px]">{vehicle.name}</h3>
               <p className="text-[12px] text-[#67716c] leading-[1.6]">
                 {vehicle.description}
               </p>

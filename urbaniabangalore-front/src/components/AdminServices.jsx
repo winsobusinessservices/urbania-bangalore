@@ -108,9 +108,9 @@ export default function AdminServices() {
             <article key={service.id} className="bg-white p-[22px]">
               <div className="flex items-center gap-2">
                 <Icon className="text-[#b48648] shrink-0" size={24} />
-                <h2 className="text-[24px] mt-[18px] mb-[8px]">
+                <h3 className="text-4xl mt-[18px] mb-[8px]">
                   {service.title}
-                </h2>
+                </h3>
               </div>
               <p className="text-[12px] leading-[1.6] text-[#67716c] min-h-[58px]">
                 {service.description}
