@@ -18,7 +18,7 @@ export function VehicleDetail() {
     <main className="py-[100px] bg-[#f4f1ea]">
       <Wrap>
         <div
-          className="grid gap-[65px] items-center max-md:grid-cols-1 max-md:gap-[30px]"
+          className="grid gap-[65px] items-center max-md:gap-[15px]"
           style={{ gridTemplateColumns: "1.1fr 0.9fr" }}
         >
           {/* Gallery */}
