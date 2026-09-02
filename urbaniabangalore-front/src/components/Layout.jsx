@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+﻿import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Menu,
   Phone,
@@ -104,10 +104,7 @@ export function Layout() {
                     .map((item) => (
                       <a
                         key={item.id || item.id || item.name}
-                        href={`/fleet#${(item.id || item.name)
-                          .toLowerCase()
-                          .replace(/[^a-z0-9]+/g, "-")
-                          .replace(/(^-|-$)/g, "")}`}
+                        href={`/fleet#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {item.name}
@@ -136,10 +133,7 @@ export function Layout() {
                     .map((item) => (
                       <a
                         key={item.id || item.id || item.name}
-                        href={`/places#${(item.id || item.name)
-                          .toLowerCase()
-                          .replace(/[^a-z0-9]+/g, "-")
-                          .replace(/(^-|-$)/g, "")}`}
+                        href={`/places#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {item.name}
@@ -168,10 +162,7 @@ export function Layout() {
                     .map((item) => (
                       <a
                         key={item.id || item.id || item.name}
-                        href={`/services#${(item.id || item.name)
-                          .toLowerCase()
-                          .replace(/[^a-z0-9]+/g, "-")
-                          .replace(/(^-|-$)/g, "")}`}
+                        href={`/services#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {item.title}
@@ -246,9 +237,9 @@ export function Layout() {
               Our Promise
             </b>
             <p className="font-['Playfair_Display',serif] font-medium text-[19px] leading-[1.5] max-w-[940px] mx-auto mt-[12px] m-0">
-              “India's most refined group transportation service. We sit at the
+              â€œIndia's most refined group transportation service. We sit at the
               intersection of premium automotive aesthetics and Indian
-              hospitality — regal, trustworthy, and aspirational.”
+              hospitality â€” regal, trustworthy, and aspirational.â€
             </p>
           </div>
         </div>
@@ -264,7 +255,7 @@ export function Layout() {
               BANGALORE
             </Link>
             <p className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline m-0">
-              Bangalore's most trusted luxury van rental — Force Urbania & Tempo
+              Bangalore's most trusted luxury van rental â€” Force Urbania & Tempo
               Traveller for every occasion.
             </p>
           </div>
@@ -276,37 +267,37 @@ export function Layout() {
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/"
             >
-              › Home
+              â€º Home
             </a>
             <a
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/fleet"
             >
-              › Fleet
+              â€º Fleet
             </a>
             <a
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/places"
             >
-              › Places
+              â€º Places
             </a>
             <a
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/services"
             >
-              › Services
+              â€º Services
             </a>
             <a
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/contact"
             >
-              › Contact
+              â€º Contact
             </a>
             <a
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
               href="/admin"
             >
-              › Admin
+              â€º Admin
             </a>
           </div>
           <div className="flex flex-col gap-[9px]">
@@ -314,16 +305,16 @@ export function Layout() {
               Services
             </b>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              › Airport Transfers
+              â€º Airport Transfers
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              › Corporate Travel
+              â€º Corporate Travel
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              › Wedding Transport
+              â€º Wedding Transport
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              › Outstation Tours
+              â€º Outstation Tours
             </span>
           </div>
           <div className="flex flex-col gap-[9px]">
@@ -348,8 +339,8 @@ export function Layout() {
           </div>
         </div>
         <div className="w-[min(1180px,calc(100%-48px))] mx-auto flex gap-[30px] text-[#9fa8a4] text-[11px] pt-[20px] pb-[20px] border-t border-[#ffffff1f]">
-          © 2026 Urbania Bangalore. All rights reserved.
-          <span>Luxury · Comfort · Every Journey</span>
+          Â© 2026 Urbania Bangalore. All rights reserved.
+          <span>Luxury Â· Comfort Â· Every Journey</span>
         </div>
       </footer>
       <div className="fixed right-[22px] bottom-[22px] z-30 grid gap-[9px]">
@@ -376,3 +367,4 @@ export function Layout() {
     </>
   );
 }
+

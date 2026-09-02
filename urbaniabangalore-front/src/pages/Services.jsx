@@ -25,7 +25,7 @@ export function Services() {
               return (
               <article
                 key={service.id}
-                id={service.id}
+                id={String(service.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}
                 className="p-[27px] bg-[#f4f1ea] min-h-[225px] flex flex-col"
               >
                 <Icon className="text-[#b48648]" />
