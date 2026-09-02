@@ -69,7 +69,7 @@ export function Places() {
               if (!dest.places.length) return null;
               
               return (
-              <div key={dest.state}>
+              <div key={dest.state} id={String(dest.state).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}>
                 <div className="mb-[40px] max-w-[600px]">
                   <h2
                     className="font-['Playfair_Display',serif] text-[#10231e] text-[42px] leading-[1.1] mb-[12px] font-medium"

@@ -84,7 +84,7 @@ export function Layout() {
             >
               Home
             </NavLink>
-            <div className="relative group/navitem flex items-center h-full">
+            <div className="relative group/navitem flex flex-col md:flex-row md:items-center h-full items-start w-full md:w-auto">
               <NavLink
                 to="/fleet"
                 className={({ isActive }) =>
@@ -97,7 +97,7 @@ export function Layout() {
               >
                 Fleet <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </NavLink>
-              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+              <div className="md:absolute static md:top-[calc(100%-10px)] left-0 md:pt-4 pt-2 md:opacity-0 opacity-100 md:translate-y-2 translate-y-0 md:pointer-events-none pointer-events-auto group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50 md:pl-0 pl-4 w-full md:w-auto">
                 <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
                   {vehicles
                     ?.filter((item) => item.status !== "INACTIVE")
@@ -113,7 +113,7 @@ export function Layout() {
                 </div>
               </div>
             </div>
-            <div className="relative group/navitem flex items-center h-full">
+            <div className="relative group/navitem flex flex-col md:flex-row md:items-center h-full items-start w-full md:w-auto">
               <NavLink
                 to="/places"
                 className={({ isActive }) =>
@@ -126,23 +126,21 @@ export function Layout() {
               >
                 Places <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </NavLink>
-              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+              <div className="md:absolute static md:top-[calc(100%-10px)] left-0 md:pt-4 pt-2 md:opacity-0 opacity-100 md:translate-y-2 translate-y-0 md:pointer-events-none pointer-events-auto group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50 md:pl-0 pl-4 w-full md:w-auto">
                 <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
-                  {places
-                    ?.filter((item) => item.status !== "INACTIVE")
-                    .map((item) => (
+                  {["Karnataka", "Tamil Nadu", "Kerala", "Andhra Pradesh", "Goa"].map((stateName) => (
                       <a
-                        key={item.id || item.id || item.name}
-                        href={`/places#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
+                        key={stateName}
+                        href={`/places#${String(stateName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
-                        {item.name}
+                        {stateName}
                       </a>
                     ))}
                 </div>
               </div>
             </div>
-            <div className="relative group/navitem flex items-center h-full">
+            <div className="relative group/navitem flex flex-col md:flex-row md:items-center h-full items-start w-full md:w-auto">
               <NavLink
                 to="/services"
                 className={({ isActive }) =>
@@ -155,7 +153,7 @@ export function Layout() {
               >
                 Services <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </NavLink>
-              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+              <div className="md:absolute static md:top-[calc(100%-10px)] left-0 md:pt-4 pt-2 md:opacity-0 opacity-100 md:translate-y-2 translate-y-0 md:pointer-events-none pointer-events-auto group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50 md:pl-0 pl-4 w-full md:w-auto">
                 <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
                   {services
                     ?.filter((item) => item.status !== "INACTIVE")
