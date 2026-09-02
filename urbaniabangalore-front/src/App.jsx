@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { lazy, Suspense } from "react";
+﻿import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BookingProvider } from "./context/BookingContext";
 import { ThemeProvider } from "./context/ThemeContext";
@@ -26,6 +26,22 @@ import { AdminListing } from "./components/AdminListing";
 
 const client = new QueryClient();
 
+function ScrollToHash() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      setTimeout(() => {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [hash]);
+  return null;
+}
 export default function App() {
   return (
     <QueryClientProvider client={client}>
@@ -35,10 +51,11 @@ export default function App() {
             <SiteDataProvider>
               <BookingProvider>
                 <BrowserRouter>
+                  <ScrollToHash />
                   <Suspense
                     fallback={
                       <main className="success wrap">
-                        <p>Preparing your Vantage experience…</p>
+                        <p>Preparing your Vantage experienceâ€¦</p>
                       </main>
                     }
                   >
@@ -79,3 +96,4 @@ export default function App() {
     </QueryClientProvider>
   );
 }
+

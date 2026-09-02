@@ -1,4 +1,4 @@
-import { ArrowRight, Phone } from "lucide-react";
+﻿import { ArrowRight, Phone } from "lucide-react";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { Wrap } from "../components/ui/Wrap";
 import { useSiteData } from "../context/SiteDataContext";
@@ -56,7 +56,7 @@ export function Places() {
             <em style={{ color: "#c9a469" }}>finest getaways.</em>
           </h1>
           <p className="text-[16px] text-white/70 max-w-[520px] leading-[1.7]">
-            From misty coffee estates to royal palaces — every destination is
+            From misty coffee estates to royal palaces â€” every destination is
             better with Savari Urbania as your travel partner.
           </p>
         </Wrap>
@@ -86,6 +86,7 @@ export function Places() {
                     <article
                       className="bg-white border rounded border-[#d8d5cc] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-[4px] hover:shadow-[0_12px_40px_rgba(16,35,30,0.10)] group"
                       key={place.id || place.name}
+                      id={place.id || place.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}
                     >
                       <div
                         className="relative overflow-hidden"
@@ -145,7 +146,7 @@ export function Places() {
               <em>We'll take you there.</em>
             </h2>
             <p className="text-[#dce5de] text-[14px]">
-              Tell us where you want to go — we cover all of Karnataka and
+              Tell us where you want to go â€” we cover all of Karnataka and
               beyond.
             </p>
           </div>
@@ -168,3 +169,4 @@ export function Places() {
     </>
   );
 }
+

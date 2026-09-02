@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useSiteData } from "../../context/SiteDataContext";
 
@@ -10,7 +10,7 @@ export function FleetCards({ home = false }) {
   return (
     <div className="grid grid-cols-4 gap-[18px] max-md:grid-cols-2 max-sm:grid-cols-1">
       {vehi.map((v) => (
-        <article className="bg-[#f8f7f3] group" key={v.id}>
+        <article className="bg-[#f8f7f3] group" key={v.id} id={v.id}>
           <div className="h-[212px] relative overflow-hidden">
             <img
               src={v.images?.[0]}
@@ -40,3 +40,4 @@ export function FleetCards({ home = false }) {
     </div>
   );
 }
+

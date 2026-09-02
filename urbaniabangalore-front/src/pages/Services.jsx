@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Heart, Plane, Route } from "lucide-react";
+﻿import { ArrowRight, Building2, Heart, Plane, Route } from "lucide-react";
 import { Wrap } from "../components/ui/Wrap";
 import { Title } from "../components/ui/Title";
 import { phoneNumber } from "../data";
@@ -25,6 +25,7 @@ export function Services() {
               return (
               <article
                 key={service.id}
+                id={service.id}
                 className="p-[27px] bg-[#f4f1ea] min-h-[225px] flex flex-col"
               >
                 <Icon className="text-[#b48648]" />
@@ -49,3 +50,4 @@ export function Services() {
     </>
   );
 }
+

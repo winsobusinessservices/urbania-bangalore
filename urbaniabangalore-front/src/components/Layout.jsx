@@ -16,12 +16,15 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useUser } from "../context/UserContext";
+import { useSiteData } from "../context/SiteDataContext";
+import { ChevronDown } from "lucide-react";
 import { phoneNumber } from "../data";
 
 export function Layout() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { user, isAdmin, logout } = useUser();
+  const { vehicles, places, services } = useSiteData();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,36 +84,102 @@ export function Layout() {
             >
               Home
             </NavLink>
-            <NavLink
-              to="/fleet"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-[#c9a469] no-underline text-[12px]"
-                  : "text-white no-underline text-[12px]"
-              }
-            >
-              Fleet
-            </NavLink>
-            <NavLink
-              to="/places"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-[#c9a469] no-underline text-[12px]"
-                  : "text-white no-underline text-[12px]"
-              }
-            >
-              Places
-            </NavLink>
-            <NavLink
-              to="/services"
-              className={({ isActive }) =>
-                isActive
-                  ? "text-[#c9a469] no-underline text-[12px]"
-                  : "text-white no-underline text-[12px]"
-              }
-            >
-              Services
-            </NavLink>
+            <div className="relative group/navitem flex items-center h-full">
+              <NavLink
+                to="/fleet"
+                className={({ isActive }) =>
+                  `flex items-center gap-1 no-underline text-[12px] ${
+                    isActive
+                      ? "text-[#c9a469]"
+                      : "text-white hover:text-[#c9a469]"
+                  }`
+                }
+              >
+                Fleet <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </NavLink>
+              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+                <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
+                  {vehicles
+                    ?.filter((item) => item.status !== "INACTIVE")
+                    .map((item) => (
+                      <a
+                        key={item.id || item.id || item.name}
+                        href={`/fleet#${(item.id || item.name)
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, "-")
+                          .replace(/(^-|-$)/g, "")}`}
+                        className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
+                      >
+                        {item.name}
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
+            <div className="relative group/navitem flex items-center h-full">
+              <NavLink
+                to="/places"
+                className={({ isActive }) =>
+                  `flex items-center gap-1 no-underline text-[12px] ${
+                    isActive
+                      ? "text-[#c9a469]"
+                      : "text-white hover:text-[#c9a469]"
+                  }`
+                }
+              >
+                Places <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </NavLink>
+              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+                <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
+                  {places
+                    ?.filter((item) => item.status !== "INACTIVE")
+                    .map((item) => (
+                      <a
+                        key={item.id || item.id || item.name}
+                        href={`/places#${(item.id || item.name)
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, "-")
+                          .replace(/(^-|-$)/g, "")}`}
+                        className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
+                      >
+                        {item.name}
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
+            <div className="relative group/navitem flex items-center h-full">
+              <NavLink
+                to="/services"
+                className={({ isActive }) =>
+                  `flex items-center gap-1 no-underline text-[12px] ${
+                    isActive
+                      ? "text-[#c9a469]"
+                      : "text-white hover:text-[#c9a469]"
+                  }`
+                }
+              >
+                Services <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+              </NavLink>
+              <div className="absolute top-[calc(100%-10px)] left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50">
+                <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
+                  {services
+                    ?.filter((item) => item.status !== "INACTIVE")
+                    .map((item) => (
+                      <a
+                        key={item.id || item.id || item.name}
+                        href={`/services#${(item.id || item.name)
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, "-")
+                          .replace(/(^-|-$)/g, "")}`}
+                        className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
+                      >
+                        {item.title}
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
             {/* <NavLink
               to="/corporate"
               className={({ isActive }) =>
