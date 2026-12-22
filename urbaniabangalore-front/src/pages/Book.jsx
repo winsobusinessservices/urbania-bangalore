@@ -8,6 +8,7 @@ import {
   Building2,
   Car,
   Check,
+  ChevronDown,
   CircleCheck,
   Heart,
   Info,
@@ -59,15 +60,25 @@ const input =
 const label = "block text-[11px] text-[#67716c]";
 
 function Card({ n, title, children }) {
+  const [open, setOpen] = useState(true);
+  // the step stays on the page (hidden, not removed), so nothing the traveller typed is lost when it is closed
   return (
     <section className="bg-white p-[28px] mb-[18px] max-sm:p-[18px]">
-      <h2 className="flex items-center gap-[12px] text-[22px] mb-[20px] !tracking-normal !leading-[1.2] !text-[22px]">
-        <span className="w-[28px] h-[28px] rounded-full bg-[#10231e] text-white text-[12px] grid place-items-center font-['DM_Sans',sans-serif] shrink-0">
-          {n}
-        </span>
-        {title}
+      <h2 className="m-0 !text-[22px] !tracking-normal !leading-[1.2]">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="w-full flex items-center gap-[12px] bg-transparent border-0 p-0 cursor-pointer text-left text-inherit font-[inherit] !text-[22px] !leading-[1.2]"
+        >
+          <span className="w-[28px] h-[28px] rounded-full bg-[#10231e] text-white text-[12px] grid place-items-center font-['DM_Sans',sans-serif] shrink-0">
+            {n}
+          </span>
+          <span className="flex-1">{title}</span>
+          <ChevronDown size={20} className={"shrink-0 text-[#67716c] transition-transform " + (open ? "rotate-180" : "")} />
+        </button>
       </h2>
-      {children}
+      <div hidden={!open} className="mt-[20px]">{children}</div>
     </section>
   );
 }
