@@ -75,33 +75,33 @@ export function AdminRides() {
     <section className="p-0">
       <div className="flex justify-between items-end mb-[30px] max-md:flex-col max-md:items-start max-md:gap-[15px]">
         <div>
-          <h1 className="text-[40px] mb-[5px]">Ride management</h1>
-          <p className="m-0 text-[#67716c] text-[12px]">
+          <h1 className="text-[24px] mb-[5px]">Ride management</h1>
+          <p className="m-0 text-[#67716c] text-[13px]">
             Create rides, adjust their status, and keep every journey on track.
           </p>
         </div>
         <button
-          className="bg-[#10231e] border border-[#10231e] text-white px-[18px] py-[14px] inline-flex items-center gap-[10px] text-[12px] font-['DM_Sans',sans-serif] font-medium cursor-pointer max-md:whitespace-nowrap"
+          className="bg-[#10231e] border border-[#10231e] text-white px-[18px] py-[14px] inline-flex items-center gap-[10px] text-[13px] font-['DM_Sans',sans-serif] font-medium cursor-pointer max-md:whitespace-nowrap"
           onClick={() => setEditing({})}
         >
           <Plus size={16} /> Add ride
         </button>
       </div>
       <div className="flex gap-[12px] mb-[28px] -mt-[10px] max-sm:flex-col">
-        <span className="bg-white px-[18px] py-[12px] text-[11px] text-[#67716c]">
-          <b className="text-[#17352d] font-['Playfair_Display',serif] text-[23px] mr-[6px]">
+        <span className="bg-white px-[18px] py-[12px] text-[12px] text-[#67716c]">
+          <b className="text-[#17352d] font-semibold text-[20px] mr-[6px]">
             {rides.length}
           </b>{" "}
           total rides
         </span>
-        <span className="bg-white px-[18px] py-[12px] text-[11px] text-[#67716c]">
-          <b className="text-[#17352d] font-['Playfair_Display',serif] text-[23px] mr-[6px]">
+        <span className="bg-white px-[18px] py-[12px] text-[12px] text-[#67716c]">
+          <b className="text-[#17352d] font-semibold text-[20px] mr-[6px]">
             {rides.filter((r) => r.status === "Ongoing").length}
           </b>{" "}
           on the road
         </span>
-        <span className="bg-white px-[18px] py-[12px] text-[11px] text-[#67716c]">
-          <b className="text-[#17352d] font-['Playfair_Display',serif] text-[23px] mr-[6px]">
+        <span className="bg-white px-[18px] py-[12px] text-[12px] text-[#67716c]">
+          <b className="text-[#17352d] font-semibold text-[20px] mr-[6px]">
             {rides.filter((r) => r.status === "Pending").length}
           </b>{" "}
           awaiting confirmation
@@ -112,14 +112,14 @@ export function AdminRides() {
           <label className="flex items-center border border-[#d8d5cc] p-[7px] gap-[5px]">
             <Search size={16} />
             <input
-              className="border-0 outline-none font-['DM_Sans',sans-serif] text-[11px]"
+              className="border-0 outline-none font-['DM_Sans',sans-serif] text-[12px]"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ride, guest or route"
+              placeholder="Search by guest or route, e.g. Rohan"
             />
           </label>
           <button
-            className="border border-[#d8d5cc] bg-white font-['DM_Sans',sans-serif] text-[11px] px-[14px] py-[7px]"
+            className="border border-[#d8d5cc] bg-white font-['DM_Sans',sans-serif] text-[12px] px-[14px] py-[7px]"
             onClick={() => setQuery("")}
           >
             Clear filters
@@ -128,22 +128,22 @@ export function AdminRides() {
         <table className="w-full border-collapse text-left max-md:min-w-[600px]">
           <thead>
             <tr>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 RIDE
               </th>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 GUEST / ROUTE
               </th>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 VEHICLE
               </th>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 DATE
               </th>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 STATUS
               </th>
-              <th className="font-['DM_Mono',monospace] text-[9px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
+              <th className="font-['DM_Mono',monospace] text-[10px] tracking-[1px] text-[#919991] py-[15px] border-b border-[#d8d5cc]">
                 ACTIONS
               </th>
             </tr>
@@ -151,24 +151,24 @@ export function AdminRides() {
           <tbody>
             {visible.map((ride) => (
               <tr key={ride.id}>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   <b>#{ride.id}</b>
                 </td>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   <b>{ride.guest}</b>
-                  <small className="block text-[10px] text-[#67716c] mt-[3px]">
+                  <small className="block text-[11px] text-[#67716c] mt-[3px]">
                     {ride.route}
                   </small>
                 </td>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   {ride.vehicle}
                 </td>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   {ride.date}
                 </td>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   <select
-                    className={`font-['DM_Sans',sans-serif] text-[10px] border-0 rounded-[14px] px-[8px] py-[6px] ${ride.status === "Pending" ? "bg-[#f5ead6] text-[#9c6b25]" : ride.status === "Cancelled" ? "bg-[#f3dddd] text-[#9e3f3f]" : "bg-[#e4f1e8] text-[#318154]"}`}
+                    className={`font-['DM_Sans',sans-serif] text-[11px] border-0 rounded-[14px] px-[8px] py-[6px] ${ride.status === "Pending" ? "bg-[#f5ead6] text-[#9c6b25]" : ride.status === "Cancelled" ? "bg-[#f3dddd] text-[#9e3f3f]" : "bg-[#e4f1e8] text-[#318154]"}`}
                     value={ride.status}
                     onChange={(e) =>
                       setRides((old) =>
@@ -185,7 +185,7 @@ export function AdminRides() {
                     ))}
                   </select>
                 </td>
-                <td className="text-[11px] py-[16px] border-b border-[#eee]">
+                <td className="text-[12px] py-[16px] border-b border-[#eee]">
                   <div className="flex gap-[8px]">
                     <button
                       className="bg-none border-0 text-[#58645e] cursor-pointer last:text-[#b94c45]"
@@ -208,7 +208,7 @@ export function AdminRides() {
           </tbody>
         </table>
         {!visible.length && (
-          <div className="text-center py-[40px] text-[#67716c] text-[12px]">
+          <div className="text-center py-[40px] text-[#67716c] text-[13px]">
             No rides match this search.
           </div>
         )}
@@ -226,34 +226,37 @@ export function AdminRides() {
             >
               <X />
             </button>
-            <div className="font-['DM_Mono',monospace] font-medium text-[10px] tracking-[1.8px] text-[#9a7340] mb-[19px]">
+            <div className="font-['DM_Mono',monospace] font-medium text-[11px] tracking-[1.8px] text-[#9a7340] mb-[19px]">
               {editing.id ? "EDIT RIDE" : "NEW RIDE"}
             </div>
-            <h2 className="text-[34px] mb-[22px]">
+            <h2 className="text-[22px] mb-[22px]">
               {editing.id ? "Update journey" : "Create a ride"}
             </h2>
-            <label className="text-[11px] text-[#67716c] block mb-[14px]">
+            <label className="text-[12px] text-[#67716c] block mb-[14px]">
               Guest name
               <input
-                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[12px]"
+                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[13px]"
                 name="guest"
                 required
                 defaultValue={editing.guest}
+                placeholder="e.g. Rohan Mehta"
               />
             </label>
-            <label className="text-[11px] text-[#67716c] block mb-[14px]">
+            <label className="text-[12px] text-[#67716c] block mb-[14px]">
               Journey / route
               <input
-                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[12px]"
+                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[13px]"
                 name="route"
                 required
                 defaultValue={editing.route}
+                placeholder="e.g. Bangalore Airport → Coorg"
               />
+              <span className="block text-[11px] text-[#8a8f8b] mt-[4px] leading-[1.5]">Where the trip starts and ends.</span>
             </label>
-            <label className="text-[11px] text-[#67716c] block mb-[14px]">
+            <label className="text-[12px] text-[#67716c] block mb-[14px]">
               Vehicle
               <select
-                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[12px]"
+                className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[13px]"
                 name="vehicle"
                 defaultValue={editing.vehicle || "Urbania Executive"}
               >
@@ -263,20 +266,20 @@ export function AdminRides() {
               </select>
             </label>
             <div className="grid grid-cols-2 gap-[15px] max-sm:grid-cols-1">
-              <label className="text-[11px] text-[#67716c] block mb-[14px]">
+              <label className="text-[12px] text-[#67716c] block mb-[14px]">
                 Travel date
                 <input
-                  className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[12px]"
+                  className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[13px]"
                   name="date"
                   required
                   defaultValue={editing.date}
-                  placeholder="24 Jul 2026"
+                  placeholder="e.g. 24 Jul 2026"
                 />
               </label>
-              <label className="text-[11px] text-[#67716c] block mb-[14px]">
+              <label className="text-[12px] text-[#67716c] block mb-[14px]">
                 Status
                 <select
-                  className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[12px]"
+                  className="block w-full border-0 border-b border-[#d8d5cc] bg-transparent py-[9px] mt-[5px] outline-none font-['DM_Sans',sans-serif] text-[13px]"
                   name="status"
                   defaultValue={editing.status || "Pending"}
                 >
@@ -286,7 +289,7 @@ export function AdminRides() {
                 </select>
               </label>
             </div>
-            <button className="bg-[#10231e] border border-[#10231e] text-white px-[18px] py-[14px] inline-flex items-center gap-[10px] text-[12px] font-['DM_Sans',sans-serif] font-medium cursor-pointer max-md:whitespace-nowrap">
+            <button className="bg-[#10231e] border border-[#10231e] text-white px-[18px] py-[14px] inline-flex items-center gap-[10px] text-[13px] font-['DM_Sans',sans-serif] font-medium cursor-pointer max-md:whitespace-nowrap">
               {editing.id ? "Save changes" : "Create ride"}
             </button>
           </form>

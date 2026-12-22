@@ -15,6 +15,11 @@ import { VehicleDetail } from "./pages/VehicleDetail";
 import { Services } from "./pages/Services";
 import { Contact } from "./pages/Contact";
 import { Places } from "./pages/Places";
+import { Book } from "./pages/Book";
+import { Quote } from "./pages/Quote";
+import { AdminBookings } from "./components/AdminBookings";
+import { AdminBookingDetail } from "./components/AdminBookingDetail";
+import { AdminSettings } from "./components/AdminSettings";
 import { Login } from "./pages/Login";
 import { NotFound } from "./pages/NotFound";
 import { AdminDashboard } from "./components/AdminDashboard";
@@ -23,11 +28,14 @@ import { AdminVehicles } from "./components/AdminVehicles";
 import { AdminRides } from "./components/AdminRides";
 import AdminServices from "./components/AdminServices";
 import { AdminListing } from "./components/AdminListing";
+import { AdminPricing } from "./components/AdminPricing";
+import { RouteSeo } from "./components/RouteSeo";
 
 const client = new QueryClient();
 
 function ScrollToHash() {
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
+  // runs on every page change (not only when the #hash changes), so a new page always opens at the top
   useEffect(() => {
     if (hash) {
       setTimeout(() => {
@@ -39,7 +47,7 @@ function ScrollToHash() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [hash]);
+  }, [hash, pathname]);
   return null;
 }
 export default function App() {
@@ -52,10 +60,11 @@ export default function App() {
               <BookingProvider>
                 <BrowserRouter>
                   <ScrollToHash />
+                  <RouteSeo />
                   <Suspense
                     fallback={
                       <main className="success wrap">
-                        <p>Preparing your Vantage experienceâ€¦</p>
+                        <p>Preparing your Vantage experience…</p>
                       </main>
                     }
                   >
@@ -67,6 +76,9 @@ export default function App() {
                         <Route path="/services" element={<Services />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/places" element={<Places />} />
+                        <Route path="/book" element={<Book />} />
+                        <Route path="/quote/:reference" element={<Quote />} />
+                        <Route path="/estimate" element={<Book />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="*" element={<NotFound />} />
                       </Route>
@@ -79,10 +91,13 @@ export default function App() {
                         }
                       >
                         <Route index element={<AdminDashboard />} />
-                        {/* <Route path="bookings" element={<AdminRides />} /> */}
+                        <Route path="bookings" element={<AdminBookings />} />
+                        <Route path="bookings/:id" element={<AdminBookingDetail />} />
                         <Route path="vehicles" element={<AdminVehicles />} />
                         <Route path="destinations" element={<AdminPlaces />} />
                         <Route path="services" element={<AdminServices />} />
+                        <Route path="pricing" element={<AdminPricing />} />
+                        <Route path="settings" element={<AdminSettings />} />
                         <Route path=":section" element={<AdminListing />} />
                       </Route>
                     </Routes>

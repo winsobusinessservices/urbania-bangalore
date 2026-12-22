@@ -1,11 +1,17 @@
 ﻿import { ArrowRight, Building2, Heart, Plane, Route } from "lucide-react";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Wrap } from "../components/ui/Wrap";
 import { Title } from "../components/ui/Title";
-import { phoneNumber } from "../data";
 import { useSiteData } from "../context/SiteDataContext";
 
 export function Services() {
   const { services } = useSiteData();
+  const { hash } = useLocation();
+  // arriving from "Learn More" on the home page: scroll to that service
+  useEffect(() => {
+    if (hash && services.length) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+  }, [hash, services.length]);
   const serviceIcons = { Plane, Building2, Heart, Route };
   return (
     <>
@@ -35,12 +41,12 @@ export function Services() {
                 <p className="text-[12px] leading-[1.7] text-[#67716c] m-0 flex-1">
                   {service.description}
                 </p>
-                <a
-                  href={"https://wa.me/" + phoneNumber}
+                <Link
+                  to={"/book?service=" + service.code}
                   className="font-['DM_Sans',sans-serif] font-semibold text-[11px] text-[#10231e] flex items-center gap-[6px] no-underline mt-auto pt-[18px]"
                 >
-                  Learn More <ArrowRight size={14} />
-                </a>
+                  Get a Quote <ArrowRight size={14} />
+                </Link>
               </article>
               );
             })}

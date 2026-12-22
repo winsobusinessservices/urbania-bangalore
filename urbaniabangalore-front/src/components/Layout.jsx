@@ -53,7 +53,7 @@ export function Layout() {
             className="text-[18px] tracking-[3px] no-underline text-inherit font-semibold flex flex-col items-center"
             to="/"
           >
-            <img src="logo2.png" alt="" className="h-12 w-fit rounded-xl" />
+            <img src="/logo2.png" alt="" className="h-12 w-fit rounded-xl" />
             <pre className="m-0 font-inherit">
               <i className="font-['Playfair_Display',serif] font-medium tracking-[1px] not-italic mr-2">
                 Urbania
@@ -112,13 +112,13 @@ export function Layout() {
                   {vehicles
                     ?.filter((item) => item.status !== "INACTIVE")
                     .map((item) => (
-                      <a
+                      <Link
                         key={item.id || item.id || item.name}
-                        href={`/fleet#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
+                        to={`/fleet/${item.id}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     ))}
                 </div>
               </div>
@@ -148,13 +148,13 @@ export function Layout() {
               <div className={`md:absolute static md:top-[calc(100%-10px)] left-0 md:pt-4 pt-2 md:opacity-0 opacity-100 md:translate-y-2 translate-y-0 md:pointer-events-none pointer-events-auto group-hover/navitem:opacity-100 group-hover/navitem:translate-y-0 group-hover/navitem:pointer-events-auto transition-all duration-300 z-50 md:pl-0 pl-4 w-full md:w-auto ${activeDropdown === 'places' ? 'block' : 'hidden md:block'}`}>
                 <div className="bg-[#11231ef2] backdrop-blur-xl border border-[#c9a469]/20 p-2 shadow-xl min-w-[200px] flex flex-col gap-0.5 rounded-sm">
                   {["Karnataka", "Tamil Nadu", "Kerala", "Andhra Pradesh", "Goa"].map((stateName) => (
-                      <a
+                      <Link
                         key={stateName}
-                        href={`/places#${String(stateName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
+                        to={`/places#${String(stateName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {stateName}
-                      </a>
+                      </Link>
                     ))}
                 </div>
               </div>
@@ -186,13 +186,13 @@ export function Layout() {
                   {services
                     ?.filter((item) => item.status !== "INACTIVE")
                     .map((item) => (
-                      <a
+                      <Link
                         key={item.id || item.id || item.name}
-                        href={`/services#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
+                        to={`/services#${String(item.name || item.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                         className="px-3 py-2.5 text-[12px] text-white/70 hover:text-[#c9a469] hover:bg-[#c9a469]/5 transition-colors whitespace-nowrap no-underline"
                       >
                         {item.title}
-                      </a>
+                      </Link>
                     ))}
                 </div>
               </div>
@@ -206,6 +206,16 @@ export function Layout() {
               }
             >
               Corporate
+            </NavLink> */}
+            {/* <NavLink
+              to="/book"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-[#c9a469] no-underline text-[12px]"
+                  : "text-white no-underline text-[12px]"
+              }
+            >
+              Fare Estimate
             </NavLink> */}
             <NavLink
               to="/contact"
@@ -246,9 +256,9 @@ export function Layout() {
             )} */}
             <NavLink
               className="bg-[#c9a469] text-[#10231e]! px-[16px] py-[10px] uppercase font-semibold tracking-[1px] no-underline text-[12px] hover:bg-[#b58b4c] transition-colors"
-              to="/contact"
+              to="/book"
             >
-              Get Quote
+              Book Now
             </NavLink>
           </div>
         </nav>
@@ -263,9 +273,9 @@ export function Layout() {
               Our Promise
             </b>
             <p className="font-['Playfair_Display',serif] font-medium text-[19px] leading-[1.5] max-w-[940px] mx-auto mt-[12px] m-0">
-              â€œIndia's most refined group transportation service. We sit at the
+              India's most refined group transportation service. We sit at the
               intersection of premium automotive aesthetics and Indian
-              hospitality â€” regal, trustworthy, and aspirational.â€
+              hospitality - regal, trustworthy, and aspirational.
             </p>
           </div>
         </div>
@@ -281,7 +291,7 @@ export function Layout() {
               BANGALORE
             </Link>
             <p className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline m-0">
-              Bangalore's most trusted luxury van rental â€” Force Urbania & Tempo
+              Bangalore's most trusted luxury van rental. Force Urbania & Tempo
               Traveller for every occasion.
             </p>
           </div>
@@ -289,58 +299,58 @@ export function Layout() {
             <b className="font-['Playfair_Display',serif] font-medium text-[17px] text-[#e4e7df] mb-[7px]">
               Quick Links
             </b>
-            <a
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/"
+              to="/"
             >
-              â€º Home
-            </a>
-            <a
+              Home
+            </Link>
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/fleet"
+              to="/fleet"
             >
-              â€º Fleet
-            </a>
-            <a
+              Fleet
+            </Link>
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/places"
+              to="/places"
             >
-              â€º Places
-            </a>
-            <a
+              Places
+            </Link>
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/services"
+              to="/book"
             >
-              â€º Services
-            </a>
-            <a
+              Fare Estimator
+            </Link>
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/contact"
+              to="/services"
             >
-              â€º Contact
-            </a>
-            <a
+              Services
+            </Link>
+            <Link
               className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline"
-              href="/admin"
+              to="/contact"
             >
-              â€º Admin
-            </a>
+              Contact
+            </Link>
           </div>
           <div className="flex flex-col gap-[9px]">
             <b className="font-['Playfair_Display',serif] font-medium text-[17px] text-[#e4e7df] mb-[7px]">
               Services
             </b>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              â€º Airport Transfers
+              Airport Transfers
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              â€º Corporate Travel
+              Corporate Travel
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              â€º Wedding Transport
+              Wedding Transport
             </span>
             <span className="text-[11px] leading-[1.6] text-[#a6afaa] no-underline">
-              â€º Outstation Tours
+              Outstation Tours
             </span>
           </div>
           <div className="flex flex-col gap-[9px]">
@@ -365,14 +375,22 @@ export function Layout() {
           </div>
         </div>
         <div className="w-[min(1180px,calc(100%-48px))] mx-auto flex gap-[30px] text-[#9fa8a4] text-[11px] pt-[20px] pb-[20px] border-t border-[#ffffff1f]">
-          Â© 2026 Urbania Bangalore. All rights reserved.
-          <span>Luxury Â· Comfort Â· Every Journey</span>
+          © 2026 Urbania Bangalore. All rights reserved.
+          <span>Luxury · Comfort · Every Journey</span>
+          {/* quiet staff entry: the admin signs in here instead of typing /admin */}
+          <Link to={isAdmin ? "/admin" : "/login"} className="ml-auto text-[#9fa8a4] no-underline hover:text-[#c9a469]">
+            {isAdmin ? "Admin panel" : "Staff login"}
+          </Link>
         </div>
       </footer>
       <div className="fixed right-[22px] bottom-[22px] z-30 grid gap-[9px]">
         <a
           className="w-[43px] h-[43px] rounded-full bg-[#209e5e] text-white grid place-items-center no-underline text-[19px] shadow-[0_6px_16px_#0003]"
-          href={"https://wa.me/" + phoneNumber.slice(3)}
+          href={
+            "https://wa.me/+91" +
+            phoneNumber.slice(3) +
+            "?text=Hi%2C%20I%E2%80%99m%20interested%20in%20booking%20a%20vehicle.%20Please%20share%20the%20available%20options%20and%20quotation%2C%20including%20the%20rental%2Fbooking%20charges%20and%20details.%20Thank%20you!"
+          }
           aria-label="WhatsApp"
         >
           <img

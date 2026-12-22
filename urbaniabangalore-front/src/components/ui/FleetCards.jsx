@@ -12,7 +12,7 @@ export function FleetCards({ home = false }) {
       {vehi.map((v) => (
         <article className="bg-[#f8f7f3] group" key={v.id} id={String(v.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}>
           <div className="h-[212px] relative overflow-hidden">
-            <img
+            <img loading="lazy" decoding="async"
               src={v.images?.[0]}
               alt={v.name}
               className="w-full h-full object-cover transition-transform duration-400 group-hover:scale-[1.04]"
