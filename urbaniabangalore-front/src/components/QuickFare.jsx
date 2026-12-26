@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { api, apiError } from "../lib/api";
-import { inr } from "../lib/bookingStatus";
+import { inr, fdate } from "../lib/bookingStatus";
 import { useSiteData } from "../context/SiteDataContext";
 import { Eyebrow } from "./ui/Eyebrow";
 import { LocationInput, isStop } from "./book/LocationInput";
 
+const rs = (n) => inr(Math.round(Number(n))); // whole rupees: this is an estimate
 const MOBILE_OK = /^[6-9]\d{9}$/; // 10 digits, starting with 6 to 9
 // keep digits only; a pasted "+91 98765 43210" becomes 9876543210
 const digits = (v) => {
@@ -133,8 +134,8 @@ export function QuickFare() {
       className={"flex-1 px-[10px] py-[12px] text-[13px] font-semibold cursor-pointer border " + (tab === k ? "bg-[#c69a59] border-[#c69a59] text-[#10231e]" : "bg-transparent border-white/30 text-white hover:border-[#c9a469]")}>{t}</button>
   );
   const tripLine = tab === "outstation"
-    ? "Bangalore to " + (destStop?.name || dest) + (back ? " and back" : " (one way)") + " · " + start + (back ? " to " + ret : "")
-    : (airDir === "pickup" ? "From the airport to " + (addr?.name || "") : (addr?.name || "") + " to the airport") + " · " + start + (time ? ", " + time : "");
+    ? "Bangalore to " + (destStop?.name || dest) + (back ? " and back" : " (one way)") + " · " + fdate(start) + (back ? " to " + fdate(ret) : "")
+    : (airDir === "pickup" ? "From the airport to " + (addr?.name || "") : (addr?.name || "") + " to the airport") + " · " + fdate(start) + (time ? ", " + time : "");
   const full = "col-span-2";
 
   return (
@@ -192,7 +193,7 @@ export function QuickFare() {
       {open && (
         <div className="fixed inset-0 z-[90] grid place-items-center p-[16px]" role="dialog" aria-modal="true" aria-label="Estimated fare">
           <div className="absolute inset-0 bg-black/55" onClick={() => setOpen(false)} />
-          <div className="relative bg-white w-[720px] max-w-full max-h-[90vh] overflow-auto p-[26px] max-sm:p-[18px]">
+          <div className="relative bg-white text-[#10231e] w-[720px] max-w-full max-h-[90vh] overflow-auto p-[26px] max-sm:p-[18px]">
             <div className="flex items-start justify-between gap-[12px] mb-[6px]">
               <div>
                 <Eyebrow dark>ESTIMATED FARE</Eyebrow>
@@ -207,12 +208,12 @@ export function QuickFare() {
                 <p className="text-[13px] text-[#67716c] my-[18px]">No vehicle is free for these dates and this many passengers. Try other dates, or send a request and we will help.</p>
               ) : (
                 <>
-                  {priced.length > 0 && <p className="text-[13px] m-0 mt-[10px] mb-[14px]">From <b className="text-[30px] text-[#10231e] font-['Playfair_Display',serif] mx-[2px]">{inr(priced[0].total)}</b> {tab === "outstation" && back ? "for the round trip" : "one way"}</p>}
+                  {priced.length > 0 && <p className="text-[13px] m-0 mt-[10px] mb-[14px]">From <b className="text-[30px] text-[#10231e] font-['Playfair_Display',serif] mx-[2px]">{rs(priced[0].total)}</b> {tab === "outstation" && back ? "for the round trip" : "one way"}</p>}
                   <div className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
                     {options.slice(0, 8).map((o) => (
                       <div key={o.vehicle_id} className="bg-[#f7f5ef] px-[14px] py-[11px] flex justify-between items-center gap-[10px] text-[13px]">
                         <span><b>{o.name}</b><span className="block text-[11px] text-[#67716c]">{o.seats} seats</span></span>
-                        <b>{o.total != null ? inr(o.total) : <span className="text-[12px] font-normal text-[#9a6a14]">Price on request</span>}</b>
+                        <b>{o.total != null ? rs(o.total) : <span className="text-[12px] font-normal text-[#9a6a14]">Price on request</span>}</b>
                       </div>
                     ))}
                   </div>
