@@ -7,7 +7,8 @@ import { bookingLimiter } from '../middleware/rateLimit.js';
 import { requireAdmin, requireRole } from '../middleware/auth.js';
 import { tripSchema, estimateTrip } from './estimate.js';
 import { freeVehicleIds } from './availability.js';
-import { notifyBooking, customerChatLink } from '../utils/notify.js';
+import { notifyBooking, customerChatLink, waLink, waNumber } from '../utils/notify.js';
+import { buildDriverMessage } from '../utils/driverMessage.js';
 import { createInvoice, renderInvoicePdf } from '../utils/invoice.js';
 import { CARD_SQL } from '../utils/bookingCards.js';
 import { wrap, ok, HttpError, json } from '../utils/http.js';
@@ -394,6 +395,23 @@ adminRouter.post('/:id/invoice/mark-sent', requireRole('manager'), validate(z.ob
   await query('UPDATE invoices SET sent_at=NOW(), sent_by=?, sent_via=? WHERE id=?', [req.admin.id, req.body.via, inv.id]);
   await query('INSERT INTO booking_status_history (booking_id,from_status,to_status,note,changed_by) VALUES (?,?,?,?,?)', [b.id, b.status, b.status, `Invoice ${inv.status === 'final' ? inv.final_invoice_number : inv.invoice_number} marked as SENT to the customer via ${req.body.via}`, req.admin.id]);
   ok(res, { sent: true });
+}));
+// Trip details for the DRIVER with Google Maps links. Like the customer messages, WhatsApp is opened by hand: we prepare the text and the link.
+adminRouter.post('/:id/driver-message', requireRole('manager'), validate(z.object({
+  driver_name: z.string().trim().min(2, 'Enter the driver name').max(100),
+  driver_mobile: z.string().trim().min(10).max(20),
+})), wrap(async (req, res) => {
+  const b = await one('SELECT * FROM bookings WHERE id=?', [req.params.id]);
+  if (!b) throw new HttpError(404, 'Booking not found');
+  if (b.status !== 'confirmed') throw new HttpError(400, 'Trip details can be sent to the driver only for a confirmed booking.');
+  if (!waNumber(req.body.driver_mobile)) throw new HttpError(400, 'Enter a valid WhatsApp number for the driver (10 digits).');
+  const stops = await query('SELECT * FROM booking_stops WHERE booking_id=? ORDER BY stop_order', [b.id]);
+  const vehicles = await query('SELECT v.name FROM booking_vehicles bv JOIN vehicles v ON v.id=bv.vehicle_id WHERE bv.booking_id=?', [b.id]);
+  const text = buildDriverMessage({ booking: b, stops, vehicles, driverName: req.body.driver_name });
+  const mobile = waNumber(req.body.driver_mobile);
+  await query('UPDATE bookings SET driver_name=?, driver_mobile=?, driver_message_at=NOW() WHERE id=?', [req.body.driver_name, mobile, b.id]);
+  await query('INSERT INTO booking_status_history (booking_id,from_status,to_status,note,changed_by) VALUES (?,?,?,?,?)', [b.id, b.status, b.status, `Trip details prepared for driver ${req.body.driver_name} (${mobile})`, req.admin.id]);
+  ok(res, { text, link: waLink(mobile, text) });
 }));
 // Record that the CUSTOMER approved the extra charges (admin confirmation is a different thing). Never automatic.
 adminRouter.post('/:id/extras/customer-approval', requireRole('manager'), validate(z.object({ method: z.enum(['whatsapp', 'phone', 'email', 'in_person']), note: z.string().trim().max(255).optional() })), wrap(async (req, res) => {

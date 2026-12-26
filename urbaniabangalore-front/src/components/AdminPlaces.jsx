@@ -244,6 +244,7 @@ export function AdminPlaces() {
               name="distance"
               value={editing.distance}
               placeholder="e.g. 250 km · about 5 hours"
+              maxLength={60}
               hint="Shown on the destination card as a quick guide. Prices are always worked out from the real road distance."
             />
             <label className="block text-[12px] text-[#67716c] mb-[14px]">
@@ -251,10 +252,11 @@ export function AdminPlaces() {
               <textarea
                 className="input min-h-[80px]"
                 name="description"
+                maxLength={500}
                 defaultValue={editing.description}
                 placeholder="e.g. Misty hills, coffee estates and waterfalls — a favourite weekend getaway from Bangalore."
               />
-              <span className="block text-[11px] text-[#8a8f8b] mt-[4px] leading-[1.5]">Two or three sentences that make customers want to visit.</span>
+              <span className="block text-[11px] text-[#8a8f8b] mt-[4px] leading-[1.5]">Two or three sentences that make customers want to visit (up to 500 characters).</span>
             </label>
             <label className="block text-[12px] text-[#67716c] mb-[14px]">
               Show on website?
@@ -319,7 +321,7 @@ export function AdminPlaces() {
   );
 }
 
-function Field({ label, name, value, required = false, placeholder, hint }) {
+function Field({ label, name, value, required = false, placeholder, hint, maxLength }) {
   return (
     <label className="block text-[12px] text-[#67716c] mb-[14px]">
       {label}
@@ -329,6 +331,7 @@ function Field({ label, name, value, required = false, placeholder, hint }) {
         defaultValue={value}
         required={required}
         placeholder={placeholder}
+        maxLength={maxLength}
       />
       {hint && <span className="block text-[11px] text-[#8a8f8b] mt-[4px] leading-[1.5]">{hint}</span>}
     </label>

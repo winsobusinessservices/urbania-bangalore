@@ -303,7 +303,7 @@ export function Home() {
                     {service.description}
                   </p>
                   <Link
-                    to={"/services#" + String(service.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}
+                    to={"/book/?service=" + encodeURIComponent(service.title.toLowerCase().split(" ")[0])}
                     className="font-['DM_Sans',sans-serif] font-semibold text-[11px] text-[#10231e] flex items-center gap-[6px] no-underline mt-auto pt-[18px]"
                   >
                     Learn More <ArrowRight size={14} />
@@ -430,7 +430,7 @@ export function Home() {
           </div>
           <a
             className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#d5ad6e] border-[#d5ad6e] text-[#10231e]"
-            href={"https://wa.me/" + phone}
+            href={"/book"}
           >
             Get Instant Quote <ArrowRight size={15} />
           </a>

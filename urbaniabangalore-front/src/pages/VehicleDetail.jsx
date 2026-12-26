@@ -4,6 +4,7 @@ import { Wrap } from "../components/ui/Wrap";
 import { useState } from "react";
 import { useSiteData } from "../context/SiteDataContext";
 import { phoneNumber } from "../data";
+import { Lightbox } from "../components/ui/Lightbox";
 import { SITE_NAME, SITE_URL, absUrl, useSeo } from "../lib/seo";
 
 export function VehicleDetail() {
@@ -12,6 +13,7 @@ export function VehicleDetail() {
   const v = vehicles.find((vehicle) => String(vehicle.id) === id) || vehicles[0];
   const images = v?.images || [];
   const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState(false);
 
   // search engines: one clear page per vehicle. No price is shown publicly, so none is put in the data.
   const about = v ? String(v.description || "").replace(/\s+/g, " ").trim() : "";
@@ -47,12 +49,24 @@ export function VehicleDetail() {
         >
           {/* Gallery */}
           <div>
-            <img
-              className="block w-full object-cover h-[430px] max-md:h-[310px] max-sm:h-[260px]"
-              src={images[active]}
-              alt={v.name}
-            />
-            <div className="flex gap-[9px] mt-[10px]">
+            <button
+              type="button"
+              onClick={() => setZoom(true)}
+              aria-label={"Open " + v.name + " photos in full size"}
+              className="relative block w-full p-0 border-0 bg-transparent cursor-zoom-in"
+            >
+              <img
+                className="block w-full object-cover h-[430px] max-md:h-[310px] max-sm:h-[260px]"
+                src={images[Math.min(active, images.length - 1)]}
+                alt={v.name}
+              />
+              {images.length > 0 && (
+                <span className="absolute right-[10px] bottom-[10px] bg-black/65 text-white text-[11px] px-[10px] py-[6px]">
+                  Click to enlarge{images.length > 1 ? " · " + images.length + " photos" : ""}
+                </span>
+              )}
+            </button>
+            <div className="flex flex-wrap gap-[9px] mt-[10px]">
               {images.map((image, i) => (
                 <button
                   className={`p-0 border-2 bg-none w-[76px] h-[58px] cursor-pointer max-sm:w-[61px] max-sm:h-[48px] ${active === i ? "border-[#c9a469]" : "border-transparent"}`}
@@ -68,6 +82,7 @@ export function VehicleDetail() {
                 </button>
               ))}
             </div>
+            {zoom && images.length > 0 && <Lightbox images={images} index={Math.min(active, images.length - 1)} alt={v.name} onIndex={setActive} onClose={() => setZoom(false)} />}
           </div>
           {/* Info */}
           <div>

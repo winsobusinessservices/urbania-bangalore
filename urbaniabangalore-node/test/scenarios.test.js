@@ -202,6 +202,16 @@ test('booking workflow: quote, hold, acceptance, confirm, overlap protection, ca
   assert.match((typeof confMsg.payload === 'string' ? JSON.parse(confMsg.payload) : confMsg.payload).text, /CONFIRMED[\s\S]*invoice\.pdf\?token=/);
   assert.ok(await one("SELECT id FROM notifications WHERE booking_id=? AND event='checking_availability'", [id1]));
   assert.ok(await one("SELECT id FROM notifications WHERE booking_id=? AND event='quotation_shared'", [id1]));
+  // trip details for the driver: only for a confirmed booking, with Google Maps links, and the driver is remembered
+  assert.equal((await admin(`/api/admin/bookings/${id1}/driver-message`, 'POST', { driver_name: 'ZZ Driver', driver_mobile: '123' })).status, 400); // bad number
+  const dm = await admin(`/api/admin/bookings/${id1}/driver-message`, 'POST', { driver_name: 'ZZ Driver', driver_mobile: '98765 43210' });
+  assert.equal(dm.status, 200);
+  assert.match(dm.body.data.text, new RegExp(reference.replace(/-/g, '\\-')));
+  assert.match(dm.body.data.text, /google\.com\/maps\/search\/\?api=1&query=/);
+  assert.match(dm.body.data.text, /Phone: /);
+  assert.match(dm.body.data.link, /^https:\/\/wa\.me\/919876543210\?text=/);
+  const drv = await one('SELECT driver_name, driver_mobile, driver_message_at FROM bookings WHERE id=?', [id1]);
+  assert.equal(drv.driver_name, 'ZZ Driver'); assert.equal(drv.driver_mobile, '919876543210'); assert.ok(drv.driver_message_at);
   // customer extends the trip by 40 km: extra distance goes on the invoice, the original lines stay
   const ex = await admin(`/api/admin/bookings/${id1}/invoice-extras`, 'PUT', { extras: [{ label: 'Extra distance: 40 km x Rs 28', amount: 1120 }] });
   assert.equal(ex.status, 200); assert.equal(ex.body.data.total, 21120);

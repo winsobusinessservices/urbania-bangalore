@@ -100,7 +100,7 @@ const placeCard = (d, names) => ({
   highlights: names.filter((n) => n.destination_id === d.id).map((n) => n.name), status: d.status === 'published' ? 'ACTIVE' : 'INACTIVE',
 });
 const placeSchema = z.object({
-  name: str.min(2).max(150), distance: str.max(120).optional().default(''), description: str.max(2000).optional().default(''),
+  name: str.min(2).max(150), distance: str.max(60).optional().default(''), description: str.max(500).optional().default(''),
   status: z.enum(['ACTIVE', 'INACTIVE']).default('ACTIVE'), image: z.string().max(500).optional().default(''),
   highlights: z.array(str.min(1).max(150)).max(30).default([]),
 });

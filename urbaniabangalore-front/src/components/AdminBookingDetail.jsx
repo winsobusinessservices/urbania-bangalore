@@ -12,6 +12,7 @@ import { Dialog, ENGINE_TEXT, Row, Section, Toast, btnGold, btnLight, btnPrimary
 import { BookingSummary, InvoiceSection, PaymentSection, linkCls } from "./BookingMoney";
 import { CompleteTripDialog } from "./CompleteTripDialog";
 import { InvoicePreviewDialog } from "./InvoicePreviewDialog";
+import { DriverMessageDialog } from "./DriverMessageDialog";
 
 const MAX_PRICE = 2000000;
 const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -81,6 +82,7 @@ export function AdminBookingDetail() {
   const [histOpen, setHistOpen] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
   const [invOpen, setInvOpen] = useState(false);
+  const [driverOpen, setDriverOpen] = useState(false);
 
   const showToast = useCallback((msg, kind) => setToast({ msg, kind, k: Date.now() }), []);
 
@@ -349,6 +351,12 @@ export function AdminBookingDetail() {
               <b className="text-[14px] text-[#23704a]">Booking confirmed.</b>
               <span className="text-[13px]"> The vehicle is reserved. After the journey, complete the trip to create the final invoice.</span>
               {primaryBtn && <div className="mt-[12px]">{primaryBtn}</div>}
+              {canManage && (
+                <div className="mt-[12px] pt-[10px] border-t border-[#bfe0cc] text-[13px]">
+                  <button type="button" className={linkCls} onClick={() => setDriverOpen(true)}>{b.driver_message_at ? "Send trip details to the driver again" : "Send trip details to the driver"}</button>
+                  {b.driver_message_at && <span className="text-[12px] text-[#4f5a55] ml-[10px]">Driver: {b.driver_name} · prepared {fdt(b.driver_message_at)}</span>}
+                </div>
+              )}
             </div>
           )}
           {status === "completed" && (
@@ -702,6 +710,7 @@ export function AdminBookingDetail() {
           }}
         />
       )}
+      {driverOpen && <DriverMessageDialog b={b} onClose={() => setDriverOpen(false)} onPrepared={load} />}
       {invOpen && b.invoice && <InvoicePreviewDialog b={b} run={run} busy={busy} onClose={() => setInvOpen(false)} />}
       {(dlg?.type === "reject" || dlg?.type === "cancel") && (
         <Dialog

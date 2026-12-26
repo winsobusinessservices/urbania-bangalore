@@ -6,7 +6,6 @@ import {
   Armchair,
   BatteryCharging,
   Building2,
-  Car,
   Check,
   ChevronDown,
   CircleCheck,
@@ -52,7 +51,6 @@ const SERVICE_DEFS = [
   ["corporate", Building2, "Corporate Travel", "GST invoicing and verified drivers."],
   ["wedding", Heart, "Wedding Transport", "Elegant, decorated transport."],
   ["outstation", RouteIcon, "Outstation Tours", "Coorg, Ooty, Mysore & beyond."],
-  ["local", Car, "Local Rental", "City packages by the hour."],
 ];
 
 const input =
@@ -107,12 +105,14 @@ const fmtDate = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString("en-IN"
 export function Book() {
   const { vehicles, services, places } = useSiteData();
   const [params] = useSearchParams();
+  // offer only what is listed on the Services page (Admin → Services). If that list has not loaded yet, offer all four.
+  const offered = SERVICE_DEFS.filter((d) => !services?.length || services.some((x) => x.code === d[0]));
   const prePlace = useRef(params.get("place")); // from "Book This Route" on a destination card
   const preVehicle = useRef(Number(params.get("vehicle")) || null); // from "Calculate Fare" on a vehicle page
 
   const [service, setService] = useState(() => {
     const s = params.get("service");
-    return SERVICE_DEFS.some((d) => d[0] === s) ? s : null;
+    return offered.some((d) => d[0] === s) ? s : null;
   });
 
   // journey
@@ -537,7 +537,7 @@ export function Book() {
               {/* 1 service */}
               <Card n="1" title="What do you need?">
                 <div className="grid grid-cols-5 gap-[10px] max-lg:grid-cols-3 max-sm:grid-cols-2">
-                  {SERVICE_DEFS.map(([key, Icon, t, d]) => {
+                  {offered.map(([key, Icon, t, d]) => {
                     const info = svcInfo(key, t, d);
                     const on = service === key;
                     return (
