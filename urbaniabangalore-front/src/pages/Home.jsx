@@ -63,6 +63,8 @@ export function Home() {
           }}
         />
         <Wrap className="relative z-20 w-full h-full px-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_540px] gap-[48px] items-start max-lg:grid-cols-1 max-lg:gap-[8px]">
+          <div>
           <div className="pt-[45px] max-w-[680px]">
             <Eyebrow>PREMIUM GROUP TRAVEL IN BANGALORE</Eyebrow>
             <h1
@@ -87,9 +89,6 @@ export function Home() {
               >
                 Book on WhatsApp
               </a>
-              <SavariBtn secondary to="/book">
-                Calculate Fare
-              </SavariBtn>
               <SavariBtn secondary to="/fleet">
                 View Fleet
               </SavariBtn>
@@ -122,18 +121,20 @@ export function Home() {
               </div>
             ))}
           </div>
+          </div>
+          <div className="pt-[45px] pb-[72px] lg:pr-[24px] xl:pr-[80px] max-lg:pt-0 max-lg:pb-[64px]">
+            <QuickFare />
+          </div>
+          </div>
           <a
             className="text-white no-underline absolute bottom-[28px] font-['DM_Mono',monospace] text-[10px] tracking-[1px]"
-            href="#fare"
+            href="#why"
           >
             Scroll to explore{" "}
             <i className="not-italic text-[#d6a661] ml-[9px]">↓</i>
           </a>
         </Wrap>
       </section>
-
-      {/* Quick fare check: right under the hero */}
-      <QuickFare />
 
       {/* Why Savari */}
       <section id="why" className="py-[100px] bg-[#f4f1ea]">

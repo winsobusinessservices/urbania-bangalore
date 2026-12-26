@@ -102,12 +102,28 @@ function Toggle({ checked, onChange, children }) {
 /* ------------------------------------------------------------------- page */
 const fmtDate = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
 
+const BLR = { name: "Bangalore", lat: 12.9716, lng: 77.5946 };
+
+// A trip started on the Home page fare calculator arrives in the address, so it does not have to be typed again.
+function readPrefill(p) {
+  const lat = Number(p.get("tlat")), lng = Number(p.get("tlng"));
+  const to = p.get("to") && p.get("tlat") && Number.isFinite(lat) && Number.isFinite(lng) ? { name: p.get("to"), lat, lng, ...(p.get("tpid") ? { placeId: p.get("tpid") } : {}) } : null;
+  const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : "");
+  return {
+    to, place: p.get("place") || "", back: p.get("back") !== "0", dir: p.get("dir") === "drop" ? "drop" : "pickup",
+    start: day(p.get("start")), ret: day(p.get("ret")), time: /^\d{2}:\d{2}$/.test(p.get("time") || "") ? p.get("time") : "",
+    pax: Math.min(Math.max(parseInt(p.get("pax"), 10) || 0, 0), 60),
+    mobile: /^(\+91[\s-]?)?[6-9]\d{9}$/.test((p.get("mobile") || "").trim()) ? p.get("mobile").trim() : "",
+  };
+}
+
 export function Book() {
   const { vehicles, services, places } = useSiteData();
   const [params] = useSearchParams();
+  const [pre] = useState(() => readPrefill(params));
   // offer only what is listed on the Services page (Admin → Services). If that list has not loaded yet, offer all four.
   const offered = SERVICE_DEFS.filter((d) => !services?.length || services.some((x) => x.code === d[0]));
-  const prePlace = useRef(params.get("place")); // from "Book This Route" on a destination card
+  const prePlace = useRef(readPrefill(params).to ? null : params.get("place")); // from "Book This Route" on a destination card
   const preVehicle = useRef(Number(params.get("vehicle")) || null); // from "Calculate Fare" on a vehicle page
 
   const [service, setService] = useState(() => {
@@ -116,17 +132,24 @@ export function Book() {
   });
 
   // journey
-  const [airportDir, setAirportDir] = useState("pickup");
-  const [pickup, setPickup] = useState(() => (params.get("service") === "airport" ? KIA : null));
-  const [drop, setDrop] = useState(null);
-  const [via, setVia] = useState([]); // [{id, stop, overnight, time}]
-  const [sameAsPickup, setSameAsPickup] = useState(true); // outstation: final drop = start
+  const [airportDir, setAirportDir] = useState(() => (params.get("service") === "airport" ? pre.dir : "pickup"));
+  const [pickup, setPickup] = useState(() => {
+    if (params.get("service") === "airport") return pre.dir === "drop" && pre.to ? pre.to : KIA;
+    return params.get("service") === "outstation" && pre.to ? BLR : null;
+  });
+  const [drop, setDrop] = useState(() => {
+    const sv = params.get("service");
+    if (sv === "airport" && pre.to) return pre.dir === "drop" ? KIA : pre.to;
+    return sv === "outstation" && pre.to && !pre.back ? pre.to : null; // one way: the trip ends at the destination
+  });
+  const [via, setVia] = useState(() => (params.get("service") === "outstation" && pre.to && pre.back ? [{ id: uid(), stop: pre.to, overnight: false, time: "", pick: pre.place || OTHER }] : [])); // [{id, stop, overnight, time}]
+  const [sameAsPickup, setSameAsPickup] = useState(() => (params.get("service") === "outstation" && pre.to ? pre.back : true)); // outstation: final drop = start
   const [roundTrip, setRoundTrip] = useState(false);
-  const [startDate, setStartDate] = useState("");
-  const [startTime, setStartTime] = useState("");
-  const [returnDate, setReturnDate] = useState("");
+  const [startDate, setStartDate] = useState(pre.start);
+  const [startTime, setStartTime] = useState(pre.time);
+  const [returnDate, setReturnDate] = useState(pre.ret);
   const [returnTime, setReturnTime] = useState("");
-  const [passengers, setPassengers] = useState(2);
+  const [passengers, setPassengers] = useState(pre.pax || 2);
   const [luggage, setLuggage] = useState("");
 
   // service specific
@@ -154,7 +177,7 @@ export function Book() {
   const [estimateError, setEstimateError] = useState("");
 
   // customer + submit
-  const [cust, setCust] = useState({ name: "", mobile: "", email: "", notes: "", website: "", offer: "" });
+  const [cust, setCust] = useState({ name: "", mobile: pre.mobile, email: "", notes: "", website: "", offer: "" });
   const offerNum = cust.offer.trim() === "" ? null : Number(cust.offer);
   const offerBad = offerNum !== null && !(offerNum >= 1000 && offerNum <= 2000000);
   const [submitting, setSubmitting] = useState(false);
