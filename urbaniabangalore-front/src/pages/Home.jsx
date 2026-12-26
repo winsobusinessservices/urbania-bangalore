@@ -2,6 +2,7 @@ import { Eyebrow } from "../components/ui/Eyebrow";
 import { FleetCards } from "../components/ui/FleetCards";
 import { SavariBtn } from "../components/ui/SavariBtn";
 import { Wrap } from "../components/ui/Wrap";
+import { QuickFare } from "../components/QuickFare";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -123,13 +124,16 @@ export function Home() {
           </div>
           <a
             className="text-white no-underline absolute bottom-[28px] font-['DM_Mono',monospace] text-[10px] tracking-[1px]"
-            href="#why"
+            href="#fare"
           >
             Scroll to explore{" "}
             <i className="not-italic text-[#d6a661] ml-[9px]">↓</i>
           </a>
         </Wrap>
       </section>
+
+      {/* Quick fare check: right under the hero */}
+      <QuickFare />
 
       {/* Why Savari */}
       <section id="why" className="py-[100px] bg-[#f4f1ea]">
