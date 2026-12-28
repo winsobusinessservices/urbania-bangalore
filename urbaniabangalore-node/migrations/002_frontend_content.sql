@@ -1,0 +1,25 @@
+ALTER TABLE vehicles
+  ADD COLUMN type VARCHAR(30) NULL AFTER slug,
+  ADD COLUMN badge VARCHAR(60) NULL AFTER type,
+  ADD COLUMN phone VARCHAR(25) NULL AFTER badge,
+  ADD COLUMN service_tags JSON NULL AFTER features;
+
+ALTER TABLE services ADD COLUMN icon VARCHAR(30) NULL AFTER description;
+
+CREATE TABLE faqs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  question VARCHAR(300) NOT NULL,
+  answer TEXT NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1
+);
+
+CREATE TABLE reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  initials VARCHAR(5) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  trip VARCHAR(150),
+  text TEXT NOT NULL,
+  display_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1
+);

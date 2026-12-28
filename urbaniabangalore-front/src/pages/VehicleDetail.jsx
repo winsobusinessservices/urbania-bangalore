@@ -1,9 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { Wrap } from "../components/ui/Wrap";
-import { phoneNumber } from "../data";
 import { useState } from "react";
 import { useSiteData } from "../context/SiteDataContext";
+import { phoneNumber } from "../data";
+import { Lightbox } from "../components/ui/Lightbox";
+import { SITE_NAME, SITE_URL, absUrl, useSeo } from "../lib/seo";
 
 export function VehicleDetail() {
   const { id } = useParams();
@@ -11,6 +13,30 @@ export function VehicleDetail() {
   const v = vehicles.find((vehicle) => String(vehicle.id) === id) || vehicles[0];
   const images = v?.images || [];
   const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState(false);
+
+  // search engines: one clear page per vehicle. No price is shown publicly, so none is put in the data.
+  const about = v ? String(v.description || "").replace(/\s+/g, " ").trim() : "";
+  useSeo({
+    title: v ? v.name + " on Rent in Bangalore" : undefined,
+    description: v
+      ? (v.seats ? v.seats + "-seater " : "") + v.name + " with a verified driver in Bangalore. " + (about ? about.slice(0, 90).replace(/\s\S*$/, "") + ". " : "") + "Check the estimated price and get a quotation online."
+      : undefined,
+    path: v ? "/fleet/" + v.id : undefined,
+    image: images[0],
+    jsonLd: v
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: v.name,
+          description: about || v.name + " for rent in Bangalore",
+          image: images.slice(0, 5).map(absUrl),
+          url: SITE_URL + "/fleet/" + v.id,
+          brand: { "@type": "Brand", name: SITE_NAME },
+          category: "Vehicle rental",
+        }
+      : undefined,
+  });
 
   if (!v) return null;
 
@@ -23,12 +49,24 @@ export function VehicleDetail() {
         >
           {/* Gallery */}
           <div>
-            <img
-              className="block w-full object-cover h-[430px] max-md:h-[310px] max-sm:h-[260px]"
-              src={images[active]}
-              alt={v.name}
-            />
-            <div className="flex gap-[9px] mt-[10px]">
+            <button
+              type="button"
+              onClick={() => setZoom(true)}
+              aria-label={"Open " + v.name + " photos in full size"}
+              className="relative block w-full p-0 border-0 bg-transparent cursor-zoom-in"
+            >
+              <img
+                className="block w-full object-cover h-[430px] max-md:h-[310px] max-sm:h-[260px]"
+                src={images[Math.min(active, images.length - 1)]}
+                alt={v.name}
+              />
+              {images.length > 0 && (
+                <span className="absolute right-[10px] bottom-[10px] bg-black/65 text-white text-[11px] px-[10px] py-[6px]">
+                  Click to enlarge{images.length > 1 ? " · " + images.length + " photos" : ""}
+                </span>
+              )}
+            </button>
+            <div className="flex flex-wrap gap-[9px] mt-[10px]">
               {images.map((image, i) => (
                 <button
                   className={`p-0 border-2 bg-none w-[76px] h-[58px] cursor-pointer max-sm:w-[61px] max-sm:h-[48px] ${active === i ? "border-[#c9a469]" : "border-transparent"}`}
@@ -36,7 +74,7 @@ export function VehicleDetail() {
                   key={image}
                   aria-label={"View image " + (i + 1)}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={image}
                     alt={v.name + " view " + (i + 1)}
                     className="w-full h-full object-cover"
@@ -44,6 +82,7 @@ export function VehicleDetail() {
                 </button>
               ))}
             </div>
+            {zoom && images.length > 0 && <Lightbox images={images} index={Math.min(active, images.length - 1)} alt={v.name} onIndex={setActive} onClose={() => setZoom(false)} />}
           </div>
           {/* Info */}
           <div>
@@ -85,11 +124,19 @@ export function VehicleDetail() {
               </div>
             </div>
             <div className="flex gap-[13px] items-center flex-wrap mt-[28px]">
-              <a
+              <Link
                 className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]"
-                href={"https://wa.me/" + phoneNumber}
+                to={"/book?vehicle=" + v.id}
               >
-                Book This Vehicle
+                Check Estimate Price
+              </Link>
+              <a
+                className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#209e5e] border-[#209e5e] text-white"
+                href={"https://wa.me/" + phoneNumber.replace("+", "") + "?text=" + encodeURIComponent("Hi, I’m interested in " + v.name + ". I found it on your website and would like a quotation for this vehicle.")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book on WhatsApp
               </a>
               <Link
                 className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-transparent border-current text-[#10231e]"

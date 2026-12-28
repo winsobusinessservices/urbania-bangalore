@@ -1,0 +1,422 @@
+{
+  "source": "https://urbaniabangalore.com bundle, extracted 2026-12-21",
+  "vehicles": [
+    {
+      "id": "VEH-001",
+      "name": "Innova Crysta 7 Seater",
+      "type": "Premium",
+      "seats": 7,
+      "phone": "+91 97403 71016",
+      "description": "Spacious, comfortable, and perfect for family & business travel.",
+      "badge": "PREMIUM COMFORT",
+      "images": [
+        "/7-seater-ic/1.avif"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-002",
+      "name": "Urbania Recliner 9 Seater",
+      "type": "Luxury",
+      "seats": 9,
+      "phone": "+91 97403 71016",
+      "description": "Premium reclining seats with extra space for luxurious group travel.",
+      "badge": "LUXURY TRAVEL",
+      "images": [
+        "/9-seater-ur/1.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-003",
+      "name": "Tempo Traveller 9 Seater",
+      "type": "Luxury",
+      "seats": 9,
+      "phone": "+91 97403 71016",
+      "description": "Captain seats, panoramic windows, whisper-quiet cabin.",
+      "badge": "Most Popular",
+      "images": [
+        "/9-seater-tt/1.jpeg",
+        "/9-seater-tt/2.jpeg",
+        "/9-seater-tt/3.jpeg",
+        "/9-seater-tt/4.jpeg",
+        "/9-seater-tt/5.jpeg",
+        "/9-seater-tt/6.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-004",
+      "name": "Force Urbania 10 Seater",
+      "type": "Premium",
+      "seats": 10,
+      "phone": "+91 97403 71016",
+      "description": "Custom interiors, glowing LED ambience, hotel-class comfort.",
+      "badge": "Business Class",
+      "images": [
+        "/10-seater-ub/1.jpeg",
+        "/10-seater-ub/2.jpeg",
+        "/10-seater-ub/3.jpeg",
+        "/10-seater-ub/4.jpeg",
+        "/10-seater-ub/5.jpeg",
+        "/10-seater-ub/6.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-005",
+      "name": "Tempo Traveller 12 Seater",
+      "type": "Standard",
+      "seats": 12,
+      "phone": "+91 97403 71016",
+      "description": "Spacious captain seats, full AC, generous legroom.",
+      "badge": "Family Favourite",
+      "images": [
+        "/12-seater-tt/1.jpeg",
+        "/12-seater-tt/2.jpeg",
+        "/12-seater-tt/3.jpeg",
+        "/12-seater-tt/4.jpeg",
+        "/12-seater-tt/5.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-006",
+      "name": "Force Urbania 12 Seater",
+      "type": "Standard",
+      "seats": 12,
+      "phone": "+91 97403 71016",
+      "description": "Dark-edition Urbania — bold executive presence, tan leather seats.",
+      "badge": "Grand Group",
+      "images": [
+        "/12-seater-ub/2.jpeg",
+        "/12-seater-ub/3.jpeg",
+        "/12-seater-ub/4.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    },
+    {
+      "id": "VEH-007",
+      "name": "Force Urbania 16 Seater",
+      "type": "Premium",
+      "seats": 16,
+      "phone": "+91 97403 71016",
+      "description": "Custom interiors, glowing LED ambience, hotel-class comfort.",
+      "badge": "Business Class",
+      "images": [
+        "/16-seater-ub/1.jpeg",
+        "/16-seater-ub/2.jpeg",
+        "/16-seater-ub/3.jpeg",
+        "/16-seater-ub/4.jpeg"
+      ],
+      "services": [
+        "Airport Pick & Drop",
+        "8 Hour Package",
+        "Quotation All Over India",
+        "Availability"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "PLC-001",
+      "name": "Coorg",
+      "description": "The Scotland of India",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Raja%27s_Seat_View_Point.jpg/960px-Raja%27s_Seat_View_Point.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-002",
+      "name": "Mysore",
+      "description": "City of Palaces",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-003",
+      "name": "Hampi",
+      "description": "UNESCO World Heritage Site",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/960px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-004",
+      "name": "Chikmagalur",
+      "description": "Coffee Land of Karnataka",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Chikmagalur%2C_India._%287793316622%29.jpg/960px-Chikmagalur%2C_India._%287793316622%29.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-005",
+      "name": "Gokarna",
+      "description": "Pristine Beaches & Temples",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Delight_india.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-006",
+      "name": "Kabini",
+      "description": "Wildlife Safari & Nature",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Kabani_River.jpg/960px-Kabani_River.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-007",
+      "name": "Ooty",
+      "description": "Queen of Hill Stations",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/960px-Ooty_lake.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-008",
+      "name": "Kodaikanal",
+      "description": "Princess of Hill Stations",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/960px-Boating_in_Kodaikanal_Lake_with_Mist.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-009",
+      "name": "Mahabalipuram",
+      "description": "Ancient Temples & Beaches",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/960px-Mamallapuram_view.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-010",
+      "name": "Madurai",
+      "description": "The Temple City",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/960px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-011",
+      "name": "Rameswaram",
+      "description": "Sacred Island",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/960px-Ramanathaswamy_temple7.JPG",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-012",
+      "name": "Kanyakumari",
+      "description": "Southernmost Tip of India",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/RockMemorial.jpg/960px-RockMemorial.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-013",
+      "name": "Munnar",
+      "description": "Tea Gardens & Hills",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/960px-Munnar_Overview.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-014",
+      "name": "Alleppey",
+      "description": "Backwaters & Houseboats",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/960px-Alappuzha_Boat_Beauty_W.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-015",
+      "name": "Wayanad",
+      "description": "Nature & Waterfalls",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/960px-Blue%2C_Green_%26_White.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-016",
+      "name": "Kochi",
+      "description": "Queen of the Arabian Sea",
+      "distance": "",
+      "highlights": [],
+      "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/de/f0/eb/backwater-tourism.jpg?w=700&h=-1&s=1",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-017",
+      "name": "Thekkady",
+      "description": "Periyar National Park",
+      "distance": "",
+      "highlights": [],
+      "image": "https://www.indiacinehub.gov.in/sites/default/files/styles/flexslider_full/public/2024-03/thekkady.jpg?itok=i7OdVLu-",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-018",
+      "name": "Varkala",
+      "description": "Cliffs & Beaches",
+      "distance": "",
+      "highlights": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShsjK3_dufuSOZZV84ggbs7LdUg8hPH8KXH3zGeUUKqw&s=10",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-019",
+      "name": "Tirupati",
+      "description": "Spiritual Capital",
+      "distance": "",
+      "highlights": [],
+      "image": "https://s7ap1.scene7.com/is/image/incredibleindia/2-sri-venkateswara-swamy-vaari-temple-2-attr-hero?qlt=82&ts=1742151008949",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-020",
+      "name": "Araku Valley",
+      "description": "Scenic Hill Station",
+      "distance": "",
+      "highlights": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdtTr4LXR0tx_21cFbVS6gE9KRaba_Mm2IOt7RZ-kBCA&s=10",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-021",
+      "name": "Visakhapatnam",
+      "description": "City of Destiny & Beaches",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/960px-What_is_Shipyard.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-022",
+      "name": "Srisailam",
+      "description": "Jyotirlinga & Nature",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Srisailam.jpg/960px-Srisailam.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-023",
+      "name": "Gandikota",
+      "description": "The Grand Canyon of India",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Indian_Grand_Canyon_Sudhakar_Bichali.jpg/960px-Indian_Grand_Canyon_Sudhakar_Bichali.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-024",
+      "name": "Papikondalu",
+      "description": "Godavari River Gorge",
+      "distance": "",
+      "highlights": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdkMYfPCPJtJmkXACiTlsGVZXVxWedz2-1y3Z52NA8pg&s=10",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-025",
+      "name": "North Goa Beaches",
+      "description": "Baga, Calangute, Anjuna",
+      "distance": "",
+      "highlights": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7oLyNb68-jZP4R8U55LnP9FuZYZ7prY6E7eEVR7iSyw&s=10",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-026",
+      "name": "South Goa Beaches",
+      "description": "Palolem, Colva, Benaulim",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/960px-Palolem_Beach%2C_South_Goa.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-027",
+      "name": "Dudhsagar",
+      "description": "Majestic Cascades",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Doodhsagar_Fall.jpg/960px-Doodhsagar_Fall.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-028",
+      "name": "Old Goa",
+      "description": "Historic Churches & Architecture",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/960px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-029",
+      "name": "Fort Aguada",
+      "description": "17th-Century Portuguese Fort",
+      "distance": "",
+      "highlights": [],
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Fort_aguada.jpg/960px-Fort_aguada.jpg",
+      "status": "Active"
+    },
+    {
+      "id": "PLC-030",
+      "name": "Spice Plantations",
+      "description": "Nature & Culture Tour",
+      "distance": "",
+      "highlights": [],
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDG_KRk-dTezsylFUqEmdboxbVnj8AT_hhmhf5JOeGlQ&s=10",
+      "status": "Active"
+    }
+  ]
+}

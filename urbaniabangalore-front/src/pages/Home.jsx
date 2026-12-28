@@ -2,6 +2,7 @@ import { Eyebrow } from "../components/ui/Eyebrow";
 import { FleetCards } from "../components/ui/FleetCards";
 import { SavariBtn } from "../components/ui/SavariBtn";
 import { Wrap } from "../components/ui/Wrap";
+import { QuickFare } from "../components/QuickFare";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
@@ -23,14 +24,15 @@ import {
   Navigation,
   Clock,
 } from "lucide-react";
-import { reviews, features } from "../data";
+import { features } from "../data";
 import { useSiteData } from "../context/SiteDataContext";
 
 const phone = "+919740371016";
 
 export function Home() {
-  const { vehicles, places, services } = useSiteData();
-  const featuredVehicle = vehicles[0] || vehicles[0];
+  const { vehicles, places, services, reviews } = useSiteData();
+  // the featured block is about the Force Urbania 16-seater; find that vehicle so "View Details" opens the right page
+  const featuredVehicle = vehicles.find((v) => /urbania/i.test(v.name) && Number(v.seats) === 16) || vehicles.find((v) => /urbania/i.test(v.name));
   const serviceIcons = { Plane, Building2, Heart, Route: RouteIcon };
   return (
     <main id="home" className="relative">
@@ -43,11 +45,14 @@ export function Home() {
         // }}
       >
         <video
-          src="hero-video.mp4"
+          src="temp-video.mp4"
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
+          poster="/featured/1.jpeg"
+          aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover z-0"
         />
         <div
@@ -58,6 +63,8 @@ export function Home() {
           }}
         />
         <Wrap className="relative z-20 w-full h-full px-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_540px] gap-[48px] items-start max-lg:grid-cols-1 max-lg:gap-[8px]">
+          <div>
           <div className="pt-[45px] max-w-[680px]">
             <Eyebrow>PREMIUM GROUP TRAVEL IN BANGALORE</Eyebrow>
             <h1
@@ -113,6 +120,11 @@ export function Home() {
                 </span>
               </div>
             ))}
+          </div>
+          </div>
+          <div className="pt-[45px] pb-[72px] lg:pr-[24px] xl:pr-[80px] max-lg:pt-0 max-lg:pb-[64px]">
+            <QuickFare />
+          </div>
           </div>
           <a
             className="text-white no-underline absolute bottom-[28px] font-['DM_Mono',monospace] text-[10px] tracking-[1px]"
@@ -188,7 +200,7 @@ export function Home() {
           className="h-[470px] grid max-lg:h-[400px] max-sm:h-[290px] min-w-0"
           style={{ gridTemplateColumns: "1.4fr 0.8fr", gap: "10px" }}
         >
-          <img
+          <img loading="lazy" decoding="async"
             src="/featured/1.jpeg"
             alt="Force Urbania exterior"
             className="w-full h-full object-cover"
@@ -197,12 +209,12 @@ export function Home() {
             className="grid"
             style={{ gridTemplateRows: "1fr 1fr", gap: "10px" }}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src="/featured/2.jpeg"
               alt="Urbania cabin"
               className="w-full h-full object-cover"
             />
-            <img
+            <img loading="lazy" decoding="async"
               src="/featured/3.jpeg"
               alt="Comfortable travel"
               className="w-full h-full object-cover"
@@ -256,12 +268,12 @@ export function Home() {
             </div>
           </div>
           <div className="flex gap-[13px] items-center flex-wrap mt-[28px]">
-            <a
+            <Link
               className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]"
-              href={"https://wa.me/" + phone}
+              to={featuredVehicle ? "/fleet/" + featuredVehicle.id : "/fleet"}
             >
-              Book This Vehicle
-            </a>
+              View Details &amp; Book
+            </Link>
             <SavariBtn secondary to="/fleet">
               View Full Fleet
             </SavariBtn>
@@ -296,7 +308,7 @@ export function Home() {
                     {service.description}
                   </p>
                   <Link
-                    to="/services"
+                    to={"/book/?service=" + encodeURIComponent(service.title.toLowerCase().split(" ")[0])}
                     className="font-['DM_Sans',sans-serif] font-semibold text-[11px] text-[#10231e] flex items-center gap-[6px] no-underline mt-auto pt-[18px]"
                   >
                     Learn More <ArrowRight size={14} />
@@ -360,17 +372,12 @@ export function Home() {
                     <p className="text-[13px] leading-[1.7] text-[#67716c] flex-1 mb-[18px]">
                       {place.highlights?.join(", ")}
                     </p>
-                    <a
+                    <Link
                       className="inline-flex items-center gap-[6px] font-['DM_Sans',sans-serif] font-semibold text-[12px] text-[#10231e] no-underline transition-all hover:text-[#c9a469]"
-                      href={
-                        "https://wa.me/919740371016?text=I'm interested in a trip to " +
-                        place.name
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      to={"/book?service=outstation&place=" + encodeURIComponent(place.name)}
                     >
                       Book This Route <ArrowRight size={13} />
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -428,7 +435,7 @@ export function Home() {
           </div>
           <a
             className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#d5ad6e] border-[#d5ad6e] text-[#10231e]"
-            href={"https://wa.me/" + phone}
+            href={"/book"}
           >
             Get Instant Quote <ArrowRight size={15} />
           </a>
@@ -489,9 +496,17 @@ export function Home() {
             </p>
           </div>
           <div className="flex gap-[13px] items-center flex-wrap max-md:mt-[27px]">
-            <a
+            <Link
               className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]"
+              to="/book"
+            >
+             Check Estimate
+            </Link>
+            <a
+              className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-transparent border-[#e6c674] text-[#e6c674]"
               href={"https://wa.me/" + phone}
+              target="_blank"
+              rel="noreferrer"
             >
               Book on WhatsApp
             </a>

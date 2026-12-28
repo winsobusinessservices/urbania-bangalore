@@ -1,4 +1,5 @@
-﻿import { ArrowRight, Phone } from "lucide-react";
+﻿import { Link } from "react-router-dom";
+import { ArrowRight, Phone } from "lucide-react";
 import { Eyebrow } from "../components/ui/Eyebrow";
 import { Wrap } from "../components/ui/Wrap";
 import { useSiteData } from "../context/SiteDataContext";
@@ -108,17 +109,12 @@ export function Places() {
                         <p className="text-[13px] leading-[1.7] text-[#67716c] flex-1 mb-[18px]">
                           {place.description}
                         </p>
-                        <a
-                          className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e] self-start"
-                          href={
-                            "https://wa.me/919740371016?text=I'm interested in a trip to " +
-                            place.name
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Book This Route <ArrowRight size={14} />
-                        </a>
+                        <Link
+                      className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e] self-start"
+                      to={"/book?service=outstation&place=" + encodeURIComponent(place.name)}
+                    >
+                      Book This Route <ArrowRight size={14} />
+                    </Link>
                       </div>
                     </article>
                   ))}
@@ -150,12 +146,9 @@ export function Places() {
             </p>
           </div>
           <div className="flex gap-[13px] items-center flex-wrap max-md:mt-[27px]">
-            <a
-              className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]"
-              href="https://wa.me/919740371016"
-            >
+            <Link className="inline-flex items-center gap-[8px] no-underline font-semibold text-[12px] border px-[18px] py-[14px] bg-[#c69a59] border-[#c69a59] text-[#10231e]" to="/book?service=outstation">
               Plan a Custom Trip
-            </a>
+            </Link>
             <a
               className="text-[#e6c674] no-underline font-semibold text-[12px] flex gap-[7px] items-center border border-[#d3aa6e] p-[12px] bg-[#05050533]"
               href="tel:+919740371016"

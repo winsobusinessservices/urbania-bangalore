@@ -62,3 +62,48 @@ table {
   width: 100%;
   text-align: left;
 }
+
+/* ------------------------------------------------------------------
+   Admin console typography.
+   The global h1/h2 rules above are sized for the marketing pages and, being
+   unlayered, beat Tailwind utilities. Scope a compact, professional type scale
+   to the admin area so those rules no longer leak in.
+------------------------------------------------------------------- */
+.admin-ui {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1c2b26;
+  -webkit-font-smoothing: antialiased;
+}
+.admin-ui h1,
+.admin-ui h2,
+.admin-ui h3,
+.admin-ui h4 {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #10231e;
+}
+.admin-ui h1 { font-size: 24px; margin-bottom: 4px; }
+.admin-ui h2 { font-size: 16px; margin-bottom: 12px; }
+.admin-ui h3 { font-size: 15px; margin-bottom: 6px; }
+.admin-ui h4 { font-size: 13px; }
+.admin-ui h1 em,
+.admin-ui h2 em { font-style: normal; color: inherit; font-weight: inherit; }
+.admin-ui table { font-size: 13px; }
+.admin-ui table th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #67716c;
+}
+.admin-ui input,
+.admin-ui select,
+.admin-ui textarea,
+.admin-ui button { font-family: inherit; }
+.admin-ui button:focus-visible,
+.admin-ui a:focus-visible,
+.admin-ui input:focus-visible { outline: 2px solid #c9a469; outline-offset: 1px; }

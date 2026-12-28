@@ -4,11 +4,11 @@ import { FleetCards } from "../components/ui/FleetCards";
 import { SavariBtn } from "../components/ui/SavariBtn";
 import { Wrap } from "../components/ui/Wrap";
 import { ChevronDown, Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
-import { contactFaqs, phoneNumber } from "../data";
+import { phoneNumber } from "../data";
 import { useSiteData } from "../context/SiteDataContext";
 
 export function Contact() {
-  const { vehicles } = useSiteData();
+  const { vehicles, faqs: contactFaqs } = useSiteData();
   const [openFaq, setOpenFaq] = useState(null);
 
   const sendWhatsApp = (e) => {
