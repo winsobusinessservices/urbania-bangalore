@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Lock, MessageCircle, MoreHorizontal, Phone, Plus, Trash2 } from "lucide-react";
-import { api, apiError } from "../lib/api";
+import { api, apiError, apiUrl } from "../lib/api";
 import { useUser } from "../context/UserContext";
 import { StatusBadge } from "./BookingCard";
 import { RouteMap } from "./RouteMap";
@@ -221,7 +221,7 @@ export function AdminBookingDetail() {
   const canCancel = ["quote_sent", "confirmed"].includes(status);
 
   const inv = b.invoice;
-  const pdfUrl = inv ? "/api/bookings/" + b.reference + "/invoice.pdf?token=" + b.access_token + (inv.status === "final" ? "" : "&doc=original") : "";
+  const pdfUrl = inv ? apiUrl("/api/bookings/" + b.reference + "/invoice.pdf?token=" + b.access_token + (inv.status === "final" ? "" : "&doc=original")) : "";
   const hasUnverified = !!inv?.payments?.some((p) => !p.voided_at && !p.verified_at);
   const goPayments = () => document.getElementById("payments")?.scrollIntoView({ behavior: "smooth", block: "start" });
   const histRows = (() => {

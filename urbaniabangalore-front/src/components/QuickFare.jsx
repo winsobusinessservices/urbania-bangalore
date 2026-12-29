@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { api, apiError } from "../lib/api";
@@ -190,12 +191,12 @@ export function QuickFare() {
         {!!mobile && !mobileOk && <p className="text-[11.5px] text-[#f0b4ae] m-0 mt-[8px]">Enter a valid 10-digit mobile number</p>}
       </div>
 
-      {open && (
-        <div className="fixed inset-0 z-[90] grid place-items-center p-[16px]" role="dialog" aria-modal="true" aria-label="Estimated fare">
+      {open && createPortal(
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-[12px] sm:p-[16px]" role="dialog" aria-modal="true" aria-label="Estimated fare">
           <div className="absolute inset-0 bg-black/55" onClick={() => setOpen(false)} />
-          <div className="relative bg-white text-[#10231e] w-[720px] max-w-full max-h-[90vh] overflow-auto p-[26px] max-sm:p-[18px]">
+          <div className="relative bg-white text-[#10231e] w-full max-w-[690px] max-h-[calc(100dvh-24px)] overflow-y-auto overflow-x-hidden p-[26px] max-sm:p-[16px] break-words">
             <div className="flex items-start justify-between gap-[12px] mb-[6px]">
-              <div>
+              <div className="min-w-0">
                 <Eyebrow dark>ESTIMATED FARE</Eyebrow>
                 <p className="text-[12px] text-[#67716c] m-0">{tripLine} · {pax} passenger{Number(pax) === 1 ? "" : "s"}</p>
               </div>
@@ -209,10 +210,10 @@ export function QuickFare() {
               ) : (
                 <>
                   {priced.length > 0 && <p className="text-[13px] m-0 mt-[10px] mb-[14px]">From <b className="text-[30px] text-[#10231e] font-['Playfair_Display',serif] mx-[2px]">{rs(priced[0].total)}</b> {tab === "outstation" && back ? "for the round trip" : "one way"}</p>}
-                  <div className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1">
+                  <div className="grid grid-cols-2 gap-[10px] max-sm:grid-cols-1 min-w-0">
                     {options.slice(0, 8).map((o) => (
                       <div key={o.vehicle_id} className="bg-[#f7f5ef] px-[14px] py-[11px] flex justify-between items-center gap-[10px] text-[13px]">
-                        <span><b>{o.name}</b><span className="block text-[11px] text-[#67716c]">{o.seats} seats</span></span>
+                        <span className="min-w-0"><b>{o.name}</b><span className="block text-[11px] text-[#67716c]">{o.seats} seats</span></span>
                         <b>{o.total != null ? rs(o.total) : <span className="text-[12px] font-normal text-[#9a6a14]">Price on request</span>}</b>
                       </div>
                     ))}
@@ -226,7 +227,8 @@ export function QuickFare() {
               <button type="button" onClick={() => setOpen(false)} className="border-0 bg-transparent text-[12px] text-[#2a56b8] cursor-pointer underline">Change my trip</button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

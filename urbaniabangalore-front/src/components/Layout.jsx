@@ -374,11 +374,11 @@ export function Layout() {
             </span>
           </div>
         </div>
-        <div className="w-[min(1180px,calc(100%-48px))] mx-auto flex gap-[30px] text-[#9fa8a4] text-[11px] pt-[20px] pb-[20px] border-t border-[#ffffff1f]">
+        <div className="w-[min(1180px,calc(100%-48px))] mx-auto flex flex-wrap gap-x-[30px] gap-y-[10px] text-[#9fa8a4] text-[11px] pt-[20px] pb-[20px] max-md:pb-[120px] border-t border-[#ffffff1f]">
           © 2026 Urbania Bangalore. All rights reserved.
           <span>Luxury · Comfort · Every Journey</span>
           {/* quiet staff entry: the admin signs in here instead of typing /admin */}
-          <Link to={isAdmin ? "/admin" : "/login"} className="ml-auto text-[#9fa8a4] no-underline hover:text-[#c9a469]">
+          <Link to={isAdmin ? "/admin" : "/login"} className="ml-auto max-md:ml-0 max-md:basis-full text-[#c9a469] md:text-[#9fa8a4] max-md:text-[13px] max-md:font-semibold max-md:underline no-underline hover:text-[#c9a469]">
             {isAdmin ? "Admin panel" : "Staff login"}
           </Link>
         </div>

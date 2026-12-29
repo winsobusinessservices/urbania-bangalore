@@ -2,8 +2,16 @@ import axios from "axios";
 
 // Using relative baseURL so Vite dev proxy handles it in development,
 // and standard reverse proxy handles it in production.
+// Production: the backend lives on its own address (https://admin.urbaniabangalore.com). Set it as
+// VITE_API_URL in .env before "npm run build". It is used ONLY in the production build, so local
+// development keeps using the Vite proxy to localhost:8083.
+export const API_BASE = import.meta.env.PROD
+  ? (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "")
+  : "";
+export const apiUrl = (path) => API_BASE + path;
+
 export const api = axios.create({
-  baseURL: "",
+  baseURL: API_BASE,
 });
 
 export const SESSION_KEY = "urbania-admin-session";

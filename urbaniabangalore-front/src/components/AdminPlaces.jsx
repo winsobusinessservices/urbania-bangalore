@@ -175,9 +175,9 @@ export function AdminPlaces() {
         </p>
       )}
       {editing && (
-        <div className="fixed inset-0 bg-[#0e241dcc] z-[20] grid place-items-center p-[18px] overflow-y-auto">
+        <div className="fixed inset-0 bg-[#0e241dcc] z-[20] flex overflow-y-auto p-[12px] sm:p-[18px]">
           <form
-            className="relative bg-[#f8f6f0] w-[min(580px,100%)] p-[32px] max-h-[90vh] overflow-y-auto"
+            className="relative m-auto bg-[#f8f6f0] w-[min(580px,100%)] p-[32px] max-sm:p-[20px]"
             onSubmit={save}
           >
             <button

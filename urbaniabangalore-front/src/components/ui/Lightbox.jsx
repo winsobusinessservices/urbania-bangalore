@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 /** Full-screen photo viewer: arrows or the keyboard to move, Esc or a click outside to close. */
@@ -22,8 +23,8 @@ export function Lightbox({ images, index, alt, onIndex, onClose }) {
   }, [go, onClose]);
 
   const arrow = "absolute top-1/2 -translate-y-1/2 w-[46px] h-[46px] grid place-items-center rounded-full border-0 bg-white/15 text-white cursor-pointer hover:bg-white/30";
-  return (
-    <div className="fixed inset-0 z-[100] bg-black/90 flex flex-col h-screen" role="dialog" aria-modal="true" aria-label={alt + " photos"}>
+  return createPortal(
+    <div className="fixed inset-0 z-[100] bg-black/90 flex flex-col h-dvh" role="dialog" aria-modal="true" aria-label={alt + " photos"}>
       <div className="flex items-center justify-between px-[20px] py-[14px] text-white text-[13px]">
         <span>{alt} · {index + 1} / {count}</span>
         <button type="button" onClick={onClose} aria-label="Close photos" className="border-0 bg-transparent text-white cursor-pointer p-[6px]"><X size={26} /></button>
@@ -33,7 +34,7 @@ export function Lightbox({ images, index, alt, onIndex, onClose }) {
           src={images[index]}
           alt={alt + " photo " + (index + 1)}
           // sized from the screen, so even a very large photo fits fully instead of overflowing
-          style={{ maxWidth: "100%", maxHeight: "calc(100vh - " + (count > 1 ? 190 : 110) + "px)", width: "auto", height: "auto" }}
+          style={{ maxWidth: "100%", maxHeight: "calc(100dvh - " + (count > 1 ? 190 : 110) + "px)", width: "auto", height: "auto" }}
           className="block object-contain"
           onClick={(e) => e.stopPropagation()}
         />
@@ -54,6 +55,7 @@ export function Lightbox({ images, index, alt, onIndex, onClose }) {
           ))}
         </div>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }

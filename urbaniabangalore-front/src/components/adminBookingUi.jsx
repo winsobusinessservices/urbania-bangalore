@@ -62,9 +62,9 @@ export function Dialog({ title, children, confirmLabel, danger, busy, disabled, 
     return () => window.removeEventListener("keydown", h);
   }, [busy, onCancel]);
   return (
-    <div className="fixed inset-0 z-[90] grid place-items-center p-[16px]">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-[12px] sm:p-[16px]">
       <div className="absolute inset-0 bg-black/45" onClick={busy ? undefined : onCancel} />
-      <div role="dialog" aria-modal="true" aria-label={title} style={{ width }} className="relative bg-white max-w-full max-h-[90vh] overflow-auto p-[22px]">
+      <div role="dialog" aria-modal="true" aria-label={title} style={{ maxWidth: width }} className="relative bg-white w-full max-h-[calc(100dvh-24px)] overflow-y-auto overflow-x-hidden break-words p-[22px] max-sm:p-[16px]">
         <h3 className="!text-[17px] m-0 mb-[10px]">{title}</h3>
         <div className="text-[13px] leading-[1.6] text-[#33403b]">{children}</div>
         <div className="flex gap-[10px] justify-end mt-[18px] flex-wrap">

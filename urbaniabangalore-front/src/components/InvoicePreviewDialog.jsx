@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { api } from "../lib/api";
+import { api, apiUrl } from "../lib/api";
 import { btnGold, btnLight, inputCls } from "./adminBookingUi";
 import { linkCls } from "./BookingMoney";
 
@@ -18,12 +18,12 @@ export function InvoicePreviewDialog({ b, run, busy, onClose }) {
   }, [onClose]);
   const final = inv.status === "final";
   const number = final && inv.final_invoice_number ? inv.final_invoice_number : inv.invoice_number;
-  const pdf = `/api/bookings/${b.reference}/invoice.pdf?token=${b.access_token}${final ? "" : "&doc=original"}`;
+  const pdf = apiUrl(`/api/bookings/${b.reference}/invoice.pdf?token=${b.access_token}${final ? "" : "&doc=original"}`);
   const prepared = !!inv.message_prepared_at, sent = !!inv.sent_at;
   return (
-    <div className="fixed inset-0 z-[90] grid place-items-center p-[16px]">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-[12px] sm:p-[16px]">
       <div className="absolute inset-0 bg-black/45" onClick={onClose} />
-      <div role="dialog" aria-modal="true" aria-label="Invoice preview" className="relative bg-white w-[860px] max-w-full max-h-[94vh] flex flex-col">
+      <div role="dialog" aria-modal="true" aria-label="Invoice preview" className="relative bg-white w-full max-w-[860px] max-h-[calc(100dvh-24px)] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-[20px] py-[14px] border-b border-[#ece9e0]">
           <h3 className="!text-[16px] m-0">{final ? "Final invoice" : "Invoice"} {number}</h3>
           <button type="button" className={linkCls} onClick={onClose}>Close</button>

@@ -4,7 +4,7 @@ import { CircleCheck, Loader2, Phone } from "lucide-react";
 import { phoneNumber } from "../data";
 import { Title } from "../components/ui/Title";
 import { Wrap } from "../components/ui/Wrap";
-import { api, apiError } from "../lib/api";
+import { api, apiError, apiUrl } from "../lib/api";
 import { fdate, inr } from "../lib/bookingStatus";
 
 // Page the customer opens from the WhatsApp / email link to see the price and accept it.
@@ -78,7 +78,7 @@ export function Quote() {
                     {["confirmed", "completed"].includes(b.status) && (
                       <div className="mt-[20px]">
                         <p className="flex gap-[8px] items-start text-[13px] text-[#23704a] m-0"><CircleCheck size={18} className="shrink-0" /> {b.status === "confirmed" ? `Your booking is confirmed. See you on ${fdate(b.start_date)}!` : "Your trip is complete. Thank you for travelling with us!"}</p>
-                        {b.invoice_number && <a href={`/api/bookings/${reference}/invoice.pdf?token=${token}`} target="_blank" rel="noreferrer" className="inline-block mt-[12px] bg-[#10231e] text-white no-underline px-[18px] py-[12px] text-[13px] font-medium">Download invoice {b.invoice_number}</a>}
+                        {b.invoice_number && <a href={apiUrl(`/api/bookings/${reference}/invoice.pdf?token=${token}`)} target="_blank" rel="noreferrer" className="inline-block mt-[12px] bg-[#10231e] text-white no-underline px-[18px] py-[12px] text-[13px] font-medium">Download invoice {b.invoice_number}</a>}
                       </div>
                     )}
                     {["cancelled", "rejected"].includes(b.status) && <p className="text-[13px] text-[#b0382f] mt-[20px] mb-0">This request is no longer active. Please contact us if you need help.</p>}
