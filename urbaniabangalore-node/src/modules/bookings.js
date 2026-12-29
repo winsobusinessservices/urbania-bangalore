@@ -397,6 +397,24 @@ adminRouter.post('/:id/invoice/mark-sent', requireRole('manager'), validate(z.ob
   ok(res, { sent: true });
 }));
 // Trip details for the DRIVER with Google Maps links. Like the customer messages, WhatsApp is opened by hand: we prepare the text and the link.
+// Permanently removes a booking (for test or duplicate requests). Bookings that carry real money records are protected:
+// a payment entry that has not been cancelled, or an invoice that was sent to the customer or finalised, blocks the delete.
+// A short record (who, when, why) is kept in booking_deletions.
+adminRouter.delete('/:id', requireRole('manager'), validate(z.object({ reason: z.string().trim().min(3, 'Say why this booking is being deleted').max(255) })), wrap(async (req, res) => {
+  const out = await tx(async (c) => {
+    const [[bk]] = await c.query('SELECT * FROM bookings WHERE id=? FOR UPDATE', [req.params.id]);
+    if (!bk) throw new HttpError(404, 'Booking not found');
+    const [[pay]] = await c.query('SELECT COUNT(*) n FROM payments WHERE booking_id=? AND voided_at IS NULL', [bk.id]);
+    if (pay.n > 0) throw new HttpError(400, 'This booking has payment entries, so it cannot be deleted. Cancel the booking instead (cancel the payment entries first if they were a mistake).');
+    const [[inv]] = await c.query('SELECT total,status,sent_at FROM invoices WHERE booking_id=?', [bk.id]);
+    if (inv && (inv.sent_at || inv.status === 'final')) throw new HttpError(400, 'An invoice was already sent or finalised for this booking, so it cannot be deleted. Cancel the booking instead.');
+    await c.query('INSERT INTO booking_deletions (booking_id,reference,customer_name,customer_mobile,service_code,status,total,reason,deleted_by) VALUES (?,?,?,?,?,?,?,?,?)',
+      [bk.id, bk.reference, bk.customer_name ?? null, bk.customer_mobile ?? null, bk.service_code ?? null, bk.status, inv?.total ?? null, req.body.reason, req.admin.id]);
+    await c.query('DELETE FROM bookings WHERE id=?', [bk.id]); // stops, vehicles, fare lines, history, invoice and messages go with it (ON DELETE CASCADE)
+    return bk.reference;
+  });
+  ok(res, { deleted: true, reference: out });
+}));
 adminRouter.post('/:id/driver-message', requireRole('manager'), validate(z.object({
   driver_name: z.string().trim().min(2, 'Enter the driver name').max(100),
   driver_mobile: z.string().trim().min(10).max(20),

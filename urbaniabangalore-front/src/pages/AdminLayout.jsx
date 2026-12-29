@@ -11,11 +11,13 @@ import {
   MapPinned,
   MessageSquare,
   Wrench,
+  KeyRound,
   LogOut,
   IndianRupee,
 } from "lucide-react";
 import { useState } from "react";
 import { useUser } from "../context/UserContext";
+import { ChangePasswordDialog } from "../components/ChangePasswordDialog";
 
 const admin = [
   ["", "Overview", LayoutDashboard],
@@ -28,6 +30,7 @@ const admin = [
 ];
 
 export function AdminLayout() {
+  const [pwOpen, setPwOpen] = useState(false);
   const nav = useNavigate();
   const { user, logout } = useUser();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -40,6 +43,7 @@ export function AdminLayout() {
           onClick={() => setSidebarOpen(false)} 
         />
       )}
+      {pwOpen && <ChangePasswordDialog onClose={() => setPwOpen(false)} />}
       <aside className={`bg-[#112720] md:sticky md:top-0 md:h-screen md:self-start md:overflow-y-auto px-[18px] py-[30px] text-[#dce7df] flex flex-col gap-[8px] max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:w-[240px] max-md:z-50 max-md:transition-transform max-md:duration-300 ${sidebarOpen ? "max-md:translate-x-0" : "max-md:-translate-x-full"}`}>
         <Link
           className="text-[16px] tracking-[3px] no-underline text-white font-semibold"
@@ -71,6 +75,12 @@ export function AdminLayout() {
         ))}
         <button
           className="mt-auto text-[#bdc8c2] text-[13px] border-0 bg-transparent text-left px-[10px] py-[12px] flex gap-[12px] items-center cursor-pointer"
+          onClick={() => { setSidebarOpen(false); setPwOpen(true); }}
+        >
+          <KeyRound size={17} /> Change password
+        </button>
+        <button
+          className="text-[#bdc8c2] text-[13px] border-0 bg-transparent text-left px-[10px] py-[12px] flex gap-[12px] items-center cursor-pointer"
           onClick={() => {
             logout();
             nav("/");

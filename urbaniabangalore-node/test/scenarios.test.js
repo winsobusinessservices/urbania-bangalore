@@ -1129,3 +1129,40 @@ test('complete trip with no extra charges, and a cancelled booking takes no paym
   assert.equal((await two.A('/payments', 'POST', { amount: 100, method: 'cash', paid_on: day(0) })).status, 400);
   assert.equal((await two.A('/complete-trip', 'POST', {})).status, 400);
 });
+
+test('admin can delete a booking: needs a reason, leaves a record, unknown id is 404', async () => {
+  const trip = { service_code: 'outstation', vehicle_ids: [vid], passengers: 4, start_date: day(95), return_date: day(96), trip_type: 'round_trip', stops: [BLR, MYSORE, BLR], service_details: {} };
+  const b = await post('/api/bookings', { ...trip, ...cust });
+  assert.equal(b.status, 201);
+  const ref = b.body.data.reference;
+  const id = (await one('SELECT id FROM bookings WHERE reference=?', [ref])).id;
+  assert.equal((await admin(`/api/admin/bookings/${id}`, 'DELETE', {})).status, 400); // a reason is required
+  assert.ok(await one('SELECT id FROM bookings WHERE id=?', [id]));
+  const del = await admin(`/api/admin/bookings/${id}`, 'DELETE', { reason: 'ZZ test: duplicate request' });
+  assert.equal(del.status, 200);
+  assert.ok(!(await one('SELECT id FROM bookings WHERE id=?', [id])));
+  assert.ok(!(await one('SELECT id FROM booking_stops WHERE booking_id=?', [id]))); // children went with it
+  const rec = await one('SELECT reference,reason FROM booking_deletions WHERE reference=?', [ref]);
+  assert.equal(rec.reason, 'ZZ test: duplicate request');
+  assert.equal((await admin(`/api/admin/bookings/${id}`, 'DELETE', { reason: 'ZZ again' })).status, 404);
+  await query("DELETE FROM booking_deletions WHERE reason LIKE 'ZZ%'");
+});
+
+test('change password: wrong current password, weak password and the real change (test user only)', async () => {
+  const bcrypt = (await import('bcryptjs')).default;
+  await query("DELETE FROM admin_users WHERE email='zz-pw@test.invalid'");
+  await query("INSERT INTO admin_users (name,email,password_hash,role,is_active) VALUES ('ZZ pw','zz-pw@test.invalid',?,'staff',1)", [await bcrypt.hash('OldPass123', 4)]);
+  const login = async (password) => fetch(`${base}/api/admin/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'zz-pw@test.invalid', password }) });
+  const first = await login('OldPass123');
+  assert.equal(first.status, 200);
+  const tk = (await first.json()).data.token;
+  const change = (body) => fetch(`${base}/api/admin/auth/change-password`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${tk}` }, body: JSON.stringify(body) });
+  assert.equal((await change({ currentPassword: 'WrongPass1', newPassword: 'NewPass456' })).status, 400); // wrong current
+  assert.equal((await change({ currentPassword: 'OldPass123', newPassword: 'short1' })).status, 400); // too short
+  assert.equal((await change({ currentPassword: 'OldPass123', newPassword: 'onlyletters' })).status, 400); // no number
+  assert.equal((await login('OldPass123')).status, 200); // nothing changed yet
+  assert.equal((await change({ currentPassword: 'OldPass123', newPassword: 'NewPass456' })).status, 200);
+  assert.equal((await login('OldPass123')).status, 401); // old password stops working
+  assert.equal((await login('NewPass456')).status, 200);
+  await query("DELETE FROM admin_users WHERE email='zz-pw@test.invalid'");
+});

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Lock, MessageCircle, MoreHorizontal, Phone, Plus, Trash2 } from "lucide-react";
 import { api, apiError, apiUrl } from "../lib/api";
 import { useUser } from "../context/UserContext";
@@ -106,6 +106,24 @@ export function AdminBookingDetail() {
   useEffect(() => {
     api.get("/api/vehicles").then((r) => setAllVehicles(r.data.data || [])).catch(() => {});
   }, []);
+
+  const navigate = useNavigate();
+  /** Deletes the booking for good, then goes back to the list. Not run through run(): there is nothing left to reload. */
+  const deleteBooking = async (reason) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy("delete");
+    try {
+      await api.delete("/api/admin/bookings/" + id, { data: { reason } });
+      navigate("/admin/bookings", { replace: true });
+    } catch (e) {
+      showToast(apiError(e), "error");
+      setDlg(null);
+    } finally {
+      busyRef.current = false;
+      setBusy("");
+    }
+  };
 
   /** Runs one action. Ignores clicks while another action is still running (no duplicate submissions). */
   const run = async (key, fn, okMsg) => {
@@ -305,7 +323,7 @@ export function AdminBookingDetail() {
           </p>
         </div>
         <div className="flex items-center gap-[12px]">
-          {(canReject || canCancel || b.invoice) && (
+          {(canReject || canCancel || b.invoice || canManage) && (
             <div className="relative">
               <button type="button" className={btnLight + " !py-[9px]"} onClick={() => setMenu(!menu)} aria-haspopup="menu" aria-expanded={menu} aria-label="More actions"><MoreHorizontal size={16} /> More</button>
               {menu && (
@@ -320,6 +338,9 @@ export function AdminBookingDetail() {
                     )}
                     {canCancel && (
                       <button role="menuitem" className="w-full text-left bg-transparent border-0 px-[14px] py-[11px] text-[13px] text-[#b0382f] cursor-pointer hover:bg-[#fbe6e4]" onClick={() => { setMenu(false); setDlg({ type: "cancel", reason: "" }); }}>Cancel this booking…</button>
+                    )}
+                    {canManage && (
+                      <button role="menuitem" className="w-full text-left bg-transparent border-0 border-t border-[#ece9e0] px-[14px] py-[11px] text-[13px] text-[#b0382f] cursor-pointer hover:bg-[#fbe6e4]" onClick={() => { setMenu(false); setDlg({ type: "delete", reason: "" }); }}>Delete this booking…</button>
                     )}
                   </div>
                 </>
@@ -728,6 +749,24 @@ export function AdminBookingDetail() {
           <p className="m-0 mb-[10px]">{b.customer_name} will be told on WhatsApp. The vehicle is released. This cannot be undone.</p>
           <label className="block text-[12px] text-[#67716c]">Why? (required — the customer will see this reason, and it is saved in the history)
             <textarea className={`${inputCls} mt-[4px]`} rows={3} maxLength={480} autoFocus value={dlg.reason} onChange={(e) => setDlg({ ...dlg, reason: e.target.value })} placeholder="For example: vehicle not available on these dates" />
+          </label>
+        </Dialog>
+      )}
+
+      {dlg?.type === "delete" && (
+        <Dialog
+          danger
+          title="Delete this booking for good?"
+          confirmLabel="Yes, delete booking"
+          busy={busy === "delete"}
+          disabled={dlg.reason.trim().length < 3}
+          onCancel={() => setDlg(null)}
+          onConfirm={() => deleteBooking(dlg.reason.trim())}
+        >
+          <p className="m-0 mb-[8px]"><b>{b.reference}</b> ({b.customer_name}) will be removed from the list. The customer is <b>not</b> told. This cannot be undone.</p>
+          <p className="m-0 mb-[10px] text-[12px] text-[#67716c]">Use this only for test or duplicate requests. If a real customer is cancelling, use “Cancel this booking” instead, so the history is kept. A booking with payment entries, or with an invoice already sent, cannot be deleted.</p>
+          <label className="block text-[12px] text-[#67716c]">Why are you deleting it? (required — saved in a private record)
+            <textarea className={`${inputCls} mt-[4px]`} rows={2} maxLength={240} autoFocus value={dlg.reason} onChange={(e) => setDlg({ ...dlg, reason: e.target.value })} placeholder="For example: duplicate request, or test booking" />
           </label>
         </Dialog>
       )}
