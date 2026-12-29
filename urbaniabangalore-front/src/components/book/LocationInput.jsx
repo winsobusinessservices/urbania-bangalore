@@ -54,6 +54,8 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
   const [text, setText] = useState(value?.name || "");
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
+  const wrap = useRef(null);
+  const [room, setRoom] = useState({ up: false, max: 260 }); // where the suggestion list fits on this screen
   const [busy, setBusy] = useState(false);
   const [searched, setSearched] = useState(false);
   const [pinning, setPinning] = useState(false);
@@ -65,6 +67,18 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
   useEffect(() => {
     setText(value?.name || "");
   }, [value?.name]);
+
+  // Decide, from the space left on the phone screen (keyboard included), whether the list opens below or above the box.
+  const measure = () => {
+    const el = wrap.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const vh = window.visualViewport?.height || window.innerHeight;
+    const below = vh - r.bottom - 12;
+    const above = r.top - 12;
+    if (below >= 200 || below >= above) setRoom({ up: false, max: Math.max(120, Math.min(260, below)) });
+    else setRoom({ up: true, max: Math.max(120, Math.min(260, above)) });
+  };
 
   const search = (q) => {
     clearTimeout(timer.current);
@@ -148,7 +162,7 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
   };
 
   return (
-    <div className="relative">
+    <div className="relative" ref={wrap}>
       <div className="relative">
         <MapPin size={15} className="absolute left-0 top-1/2 -translate-y-1/2 text-[#b48648]" />
         <input
@@ -161,11 +175,12 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
           onChange={(e) => {
             setText(e.target.value);
             setGeoErr("");
+            measure();
             setOpen(true);
             if (value) onChange(null); // typing again invalidates the earlier pick
             search(e.target.value);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { measure(); setOpen(true); }}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={(e) => {
             if (e.key === "Escape") setOpen(false);
@@ -178,7 +193,7 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
         {isStop(value) && <Check size={15} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#2e7d57]" />}
       </div>
       {open && !isStop(value) && (text.trim().length < 2 || items.length > 0 || searched) && (
-        <ul className="absolute z-30 left-0 right-0 top-full mt-[2px] bg-white border border-[#d8d5cc] shadow-lg m-0 p-0 list-none max-h-[260px] overflow-auto">
+        <ul style={{ maxHeight: room.max }} className={`absolute z-30 left-0 right-0 ${room.up ? "bottom-full mb-[2px]" : "top-full mt-[2px]"} bg-white text-[#10231e] border border-[#d8d5cc] shadow-lg m-0 p-0 list-none overflow-y-auto overflow-x-hidden break-words`}>
           <li>
             <button type="button" onMouseDown={(e) => { e.preventDefault(); locateMe(); }} className="w-full text-left bg-transparent border-0 px-[12px] py-[10px] text-[12px] font-semibold text-[#10231e] cursor-pointer hover:bg-[#f4f1ea] flex items-center gap-[8px] border-b border-[#eee]">
               <LocateFixed size={13} className="text-[#b48648] shrink-0" /> Use my current location
@@ -200,7 +215,7 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
             </li>
           ))}
           {text.trim().length >= 2 && !items.length && !busy && (
-            <li className="px-[12px] py-[10px] text-[12px] text-[#67716c]">No matches in South India. Try the area name, or drop a pin below.</li>
+            <li className="px-[12px] py-[10px] text-[12px] text-[#67716c] bg-white">No matches in South India. Try the area name, or drop a pin below.</li>
           )}
           {text.trim().length >= 2 && (
           <li>
@@ -211,7 +226,7 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
           )}
         </ul>
       )}
-      {locating && <p className="text-[12px] text-[#67716c] mt-[6px] mb-0">Finding your locationâ€¦</p>}
+      {locating && <p className="text-[12px] text-[#67716c] mt-[6px] mb-0">Finding your location…</p>}
       {geoErr && <p className="text-[12px] text-[#b94c45] mt-[6px] mb-0">{geoErr}</p>}
       {pinning && (
         <PinPicker

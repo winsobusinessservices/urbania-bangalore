@@ -19,7 +19,7 @@ const btnDanger = "inline-flex items-center gap-[7px] bg-[#fdf0f0] border-0 text
 
 function Toast({ msg }) {
   if (!msg) return null;
-  return <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[60] px-[18px] py-[11px] text-[13px] text-white shadow-lg ${msg.type === "error" ? "bg-[#b94c45]" : "bg-[#2e7d57]"}`}>{msg.text}</div>;
+  return <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[60] px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${msg.type === "error" ? "bg-[#b94c45]" : "bg-[#2e7d57]"}`}>{msg.text}</div>;
 }
 
 
@@ -416,7 +416,7 @@ function GstPanel({ ed }) {
         <NumberField label="GST rate (%)" value={rate} onChange={setRate} width="w-[120px]" />
         <label className="block">
           <span className="block text-[12px] font-bold text-[#10231e] mb-[6px]">How are your prices entered?</span>
-          <select className="border border-[#d9d4c6] bg-white px-[10px] py-[9px] text-[13px] min-w-[260px]" value={mode} onChange={(e) => setMode(e.target.value)}>
+          <select className="border border-[#d9d4c6] bg-white px-[10px] py-[9px] text-[13px] w-full sm:w-auto sm:min-w-[260px] max-w-full" value={mode} onChange={(e) => setMode(e.target.value)}>
             <option value="exclusive">Prices do not include GST (add GST on top)</option>
             <option value="inclusive">Prices already include GST</option>
           </select>
@@ -867,7 +867,7 @@ function VehicleOverrides({ kind, notify }) {
         <div className="flex items-end gap-[10px] flex-wrap">
           <label className="text-[12px] text-[#10231e]">
             Give one vehicle its own price
-            <select className={`${inputCls} mt-[6px] min-w-[240px]`} value={pick} onChange={(e) => setPick(e.target.value)}>
+            <select className={`${inputCls} mt-[6px] sm:min-w-[240px]`} value={pick} onChange={(e) => setPick(e.target.value)}>
               <option value="">Choose a vehicle…</option>
               {free.map((x) => <option key={x.id} value={x.id}>{x.name} ({x.seats} seats)</option>)}
             </select>

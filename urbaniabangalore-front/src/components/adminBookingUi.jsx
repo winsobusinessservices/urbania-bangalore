@@ -32,7 +32,7 @@ export function Toast({ msg, kind, onDone }) {
     const t = setTimeout(onDone, 4000);
     return () => clearTimeout(t);
   }, [onDone]);
-  return <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[100] px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] ${kind === "error" ? "bg-[#b94c45]" : "bg-[#10231e]"}`}>{msg}</div>;
+  return <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[100] px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${kind === "error" ? "bg-[#b94c45]" : "bg-[#10231e]"}`}>{msg}</div>;
 }
 
 export function Section({ title, children, right, className = "" }) {

@@ -107,3 +107,7 @@ table {
 .admin-ui button:focus-visible,
 .admin-ui a:focus-visible,
 .admin-ui input:focus-visible { outline: 2px solid #c9a469; outline-offset: 1px; }
+
+/* Form dropdowns and fields never grow wider than the screen, even with a long option name (phones). */
+select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+input, textarea { max-width: 100%; }

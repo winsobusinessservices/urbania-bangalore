@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Lock, MessageCircle, MoreHorizontal, Phone, Plus, Trash2 } from "lucide-react";
 import { api, apiError, apiUrl } from "../lib/api";
@@ -73,6 +74,24 @@ export function AdminBookingDetail() {
   const [vsel, setVsel] = useState([]);
   const [notes, setNotes] = useState("");
   const [menu, setMenu] = useState(false);
+  const [menuPos, setMenuPos] = useState({ top: 0, left: 0, width: 240 });
+  const menuBtn = useRef(null);
+  // Open the menu right under the More button, but never let it leave the screen (phone or desktop).
+  const toggleMenu = () => {
+    if (menu) return setMenu(false);
+    const r = menuBtn.current?.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const width = Math.min(240, vw - 24);
+    if (r) setMenuPos({ top: r.bottom + 4, left: Math.max(12, Math.min(r.right - width, vw - width - 12)), width });
+    setMenu(true);
+  };
+  useEffect(() => {
+    if (!menu) return undefined;
+    const close = () => setMenu(false);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => { window.removeEventListener("resize", close); window.removeEventListener("scroll", close, true); };
+  }, [menu]);
   const [dlg, setDlg] = useState(null); // { type, reason }
   const [q, setQ] = useState(null); // price being prepared
   const [previewing, setPreviewing] = useState(false);
@@ -325,11 +344,11 @@ export function AdminBookingDetail() {
         <div className="flex items-center gap-[12px]">
           {(canReject || canCancel || b.invoice || canManage) && (
             <div className="relative">
-              <button type="button" className={btnLight + " !py-[9px]"} onClick={() => setMenu(!menu)} aria-haspopup="menu" aria-expanded={menu} aria-label="More actions"><MoreHorizontal size={16} /> More</button>
-              {menu && (
+              <button type="button" ref={menuBtn} className={btnLight + " !py-[9px]"} onClick={toggleMenu} aria-haspopup="menu" aria-expanded={menu} aria-label="More actions"><MoreHorizontal size={16} /> More</button>
+              {menu && createPortal(
                 <>
-                  <div className="fixed inset-0 z-[40]" onClick={() => setMenu(false)} />
-                  <div role="menu" className="absolute right-0 top-full mt-[4px] z-[41] bg-white border border-[#d8d5cc] shadow-lg min-w-[220px]">
+                  <div className="fixed inset-0 z-[120]" onClick={() => setMenu(false)} />
+                  <div role="menu" style={{ top: menuPos.top, left: menuPos.left, width: menuPos.width }} className="fixed z-[121] bg-white border border-[#d8d5cc] shadow-lg">
                     {b.invoice && (
                       <a role="menuitem" className="block px-[14px] py-[11px] text-[13px] text-[#10231e] no-underline hover:bg-[#f4f2ec]" href={pdfUrl} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Download invoice PDF</a>
                     )}
@@ -343,7 +362,8 @@ export function AdminBookingDetail() {
                       <button role="menuitem" className="w-full text-left bg-transparent border-0 border-t border-[#ece9e0] px-[14px] py-[11px] text-[13px] text-[#b0382f] cursor-pointer hover:bg-[#fbe6e4]" onClick={() => { setMenu(false); setDlg({ type: "delete", reason: "" }); }}>Delete this booking…</button>
                     )}
                   </div>
-                </>
+                </>,
+                document.body
               )}
             </div>
           )}
