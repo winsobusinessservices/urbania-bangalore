@@ -21,7 +21,7 @@ export const env = {
   },
   jwtSecret: req('JWT_SECRET', process.env.NODE_ENV === 'production' ? undefined : 'dev-secret'),
   jwtExpires: req('JWT_EXPIRES_IN', '8h'),
-  corsOrigins: req('CORS_ORIGINS', 'http://localhost:5173').split(','),
+  corsOrigins: req('CORS_ORIGINS', 'http://localhost:5173').split(',').map((s) => s.trim()).filter(Boolean),
   googleKey: process.env.GOOGLE_MAPS_SERVER_KEY || '',
   // Without a Google key we can only estimate straight-line distance. That is never done silently:
   // it is off in production unless explicitly enabled, and every such route is flagged approximate.
