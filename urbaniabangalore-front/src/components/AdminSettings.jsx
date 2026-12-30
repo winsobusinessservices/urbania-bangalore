@@ -142,7 +142,7 @@ export function AdminSettings() {
         </div>
       )}
 
-      {msg && <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[60] px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${msg.err ? "bg-[#b94c45]" : "bg-[#10231e]"}`}>{msg.t}</div>}
+      {msg && <div className={`fixed top-[16px] left-1/2 -translate-x-1/2 z-[300] w-max px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${msg.err ? "bg-[#b94c45]" : "bg-[#10231e]"}`}>{msg.t}</div>}
     </section>
   );
 }

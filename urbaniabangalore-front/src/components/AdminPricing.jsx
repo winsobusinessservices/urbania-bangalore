@@ -19,7 +19,7 @@ const btnDanger = "inline-flex items-center gap-[7px] bg-[#fdf0f0] border-0 text
 
 function Toast({ msg }) {
   if (!msg) return null;
-  return <div className={`fixed bottom-[24px] left-1/2 -translate-x-1/2 z-[60] px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${msg.type === "error" ? "bg-[#b94c45]" : "bg-[#2e7d57]"}`}>{msg.text}</div>;
+  return <div className={`fixed top-[16px] left-1/2 -translate-x-1/2 z-[300] w-max px-[18px] py-[11px] text-[13px] text-white shadow-lg max-w-[92vw] break-words ${msg.type === "error" ? "bg-[#b94c45]" : "bg-[#2e7d57]"}`}>{msg.text}</div>;
 }
 
 

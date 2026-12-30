@@ -1166,3 +1166,37 @@ test('change password: wrong current password, weak password and the real change
   assert.equal((await login('NewPass456')).status, 200);
   await query("DELETE FROM admin_users WHERE email='zz-pw@test.invalid'");
 });
+
+test('invoice PDF may be shown inside the website (framing allowed for the website addresses only)', async () => {
+  const bk = await one("SELECT b.reference, b.access_token FROM bookings b JOIN invoices i ON i.booking_id=b.id WHERE b.status IN ('confirmed','completed') LIMIT 1");
+  if (!bk) return; // needs one booking with an invoice (the workflow test above makes one)
+  const r = await fetch(`${base}/api/bookings/${bk.reference}/invoice.pdf?token=${bk.access_token}&doc=original`);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('x-frame-options'), null);
+  assert.match(r.headers.get('content-security-policy'), /^frame-ancestors 'self'/);
+  // every other route keeps the strict default
+  const other = await fetch(`${base}/api/health`);
+  assert.equal(other.headers.get('x-frame-options'), 'SAMEORIGIN');
+});
+
+test('every journey must start in the Bangalore area (the drop and stops can be anywhere in South India)', async () => {
+  const MYS = { name: 'Mysore', lat: 12.2958, lng: 76.6394 };
+  const KIA_ = { name: 'Kempegowda International Airport (KIA), Bangalore', lat: 13.1986, lng: 77.7066 };
+  const base_ = { service_code: 'outstation', vehicle_ids: [vid], passengers: 4, start_date: day(70), trip_type: 'one_way', service_details: {} };
+  // starting in Mysore: refused, with a clear message
+  const bad = await post('/api/fares/estimate', { ...base_, stops: [MYS, BLR] });
+  assert.equal(bad.status, 422); assert.match(bad.body.message, /start in the Bangalore area/i);
+  // an airport drop from an address outside Bangalore is refused too
+  const badAir = await post('/api/fares/estimate', { ...base_, service_code: 'airport', airport_direction: 'drop', stops: [MYS, KIA_] });
+  assert.equal(badAir.status, 422); assert.match(badAir.body.message, /start in the Bangalore area/i);
+  // a booking cannot be created that starts outside Bangalore either
+  const badBooking = await post('/api/bookings', { ...base_, ...cust, stops: [MYS, BLR] });
+  assert.equal(badBooking.status, 422);
+  // fine: starting in Bangalore and ending far away; the airport itself counts as Bangalore
+  assert.equal((await post('/api/fares/estimate', { ...base_, stops: [BLR, MYS] })).status, 200);
+  assert.equal((await post('/api/fares/estimate', { ...base_, service_code: 'airport', airport_direction: 'pickup', stops: [KIA_, BLR] })).status, 200);
+  // place search can be limited to the start area (offline here: the free search needs the internet, so only check the endpoint accepts the option)
+  const s = await post('/api/places/autocomplete', { input: 'Mysore', near_bangalore: true });
+  assert.ok([200, 502, 503].includes(s.status));
+  if (s.status === 200) assert.ok(!s.body.data.some((x) => x.lat != null && Math.abs(x.lat - 12.2958) < 0.05 && Math.abs(x.lng - 76.6394) < 0.05), 'Mysore is not a Bangalore-area start');
+});

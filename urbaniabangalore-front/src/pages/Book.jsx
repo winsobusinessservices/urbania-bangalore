@@ -599,7 +599,7 @@ export function Book() {
                       </div>
                       <div className="grid grid-cols-2 gap-[22px] max-sm:grid-cols-1">
                         <Field text={airportDir === "pickup" ? "Pickup (airport)" : "Pickup location"}>
-                          {airportDir === "pickup" ? <input className={input} value={KIA.name} disabled /> : <LocationInput value={pickup} onChange={setPickup} placeholder="Where should we pick you up?" />}
+                          {airportDir === "pickup" ? <input className={input} value={KIA.name} disabled /> : <LocationInput startPoint value={pickup} onChange={setPickup} placeholder="Where should we pick you up? (in or near Bangalore)" />}
                         </Field>
                         <Field text={airportDir === "drop" ? "Drop (airport)" : "Drop location"}>
                           {airportDir === "drop" ? <input className={input} value={KIA.name} disabled /> : <LocationInput value={drop} onChange={setDrop} placeholder="Where should we drop you?" />}
@@ -657,7 +657,7 @@ export function Book() {
                   {(service === "wedding" || service === "outstation" || (service === "corporate" && !corpPackage)) && (
                     <div className="grid gap-[20px]">
                       <Field text={service === "outstation" ? "Starting point" : "Pickup location"}>
-                        <LocationInput value={pickup} onChange={setPickup} placeholder={service === "outstation" ? "Where will we pick you up? e.g. Indiranagar, Bangalore" : "e.g. Indiranagar, Bangalore"} />
+                        <LocationInput startPoint value={pickup} onChange={setPickup} placeholder={service === "outstation" ? "Where will we pick you up? e.g. Indiranagar, Bangalore" : "e.g. Indiranagar, Bangalore"} />
                       </Field>
                       {via.map((v, i) => (
                         <div key={v.id} className="border border-[#ece9e0] bg-[#fbfaf7] p-[14px]">
@@ -745,7 +745,7 @@ export function Book() {
                         ))}
                       </div>
                       <div className="mt-[20px]">
-                        <Field text={corpPackage ? "Pickup location" : "Pickup location (optional)"}><LocationInput value={pickup} onChange={setPickup} placeholder="Where should the vehicle come? e.g. Koramangala, Bangalore" /></Field>
+                        <Field text={corpPackage ? "Pickup location" : "Pickup location (optional)"}><LocationInput startPoint value={pickup} onChange={setPickup} placeholder="Where should the vehicle come? e.g. Koramangala, Bangalore" /></Field>
                         {service === "local" && (
                           <div className="grid grid-cols-2 gap-[22px] mt-[20px] max-sm:grid-cols-1">
                             <Field text="Extra hours you may need (optional)"><input type="number" min="0" max="48" className={input} value={extraHours} onChange={(e) => setExtraHours(e.target.value)} placeholder="0" /></Field>

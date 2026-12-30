@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { env } from '../config/env.js';
 import crypto from 'node:crypto';
 import { z } from 'zod';
 import { query, one, tx } from '../config/db.js';
@@ -105,6 +106,10 @@ publicRouter.get('/:reference/invoice.pdf', wrap(async (req, res) => {
   const inv = await one('SELECT * FROM invoices WHERE booking_id=?', [b.id]);
   if (!inv || !['confirmed', 'completed'].includes(b.status)) throw new HttpError(404, 'The invoice is not ready yet');
   res.setHeader('Content-Type', 'application/pdf');
+  // The website shows this PDF inside its own page (invoice preview). The backend is on another address, so it must
+  // allow being framed by the website, otherwise the browser says "refused to connect". Only this route is opened up.
+  res.removeHeader('X-Frame-Options');
+  res.setHeader('Content-Security-Policy', `frame-ancestors 'self' ${env.corsOrigins.join(' ')}`);
   // Which document: the original (issued at confirmation) or, once the trip is completed, the final one. Pending extras are never shown.
   const which = inv.status === 'final' && req.query.doc !== 'original' ? 'final' : 'original';
   res.setHeader('Content-Disposition', `inline; filename="${which === 'final' && inv.final_invoice_number ? inv.final_invoice_number : inv.invoice_number}.pdf"`);

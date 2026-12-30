@@ -145,17 +145,43 @@ export function AdminBookingDetail() {
   };
 
   /** Runs one action. Ignores clicks while another action is still running (no duplicate submissions). */
+  // Actions that tell the customer something. One click does both: the email goes out by itself, and WhatsApp
+  // opens with the same message already written, so the admin only presses Send there.
+  const WA_KEYS = ["send", "avail", "confirmed", "rejected", "cancelled", "complete"];
+  const pendingWa = async () => {
+    const r = await api.get("/api/admin/notifications", { params: { booking_id: id, channel: "whatsapp", audience: "customer" } });
+    return (r.data.data || []).filter((m) => m.status === "pending");
+  };
+
   const run = async (key, fn, okMsg) => {
     if (busyRef.current) return false;
     busyRef.current = true;
     setBusy(key);
+    let waWin = null;
+    let seen = 0;
+    if (WA_KEYS.includes(key)) {
+      try { waWin = window.open("", "_blank"); } catch { waWin = null; } // opened now, while the click still counts, filled in below
+      try { seen = Math.max(0, ...(await pendingWa()).map((m) => m.id)); } catch { seen = 0; }
+    }
     try {
       await fn();
+      if (waWin) {
+        try {
+          const fresh = (await pendingWa()).filter((m) => m.id > seen && m.link).sort((a, b) => b.id - a.id)[0];
+          if (fresh) {
+            waWin.location.href = fresh.link;
+            api.patch("/api/admin/notifications/" + fresh.id + "/sent").catch(() => {}); // opened for the admin to send: no second "to send" reminder
+            okMsg = (okMsg || "Done") + ". WhatsApp is open: press Send.";
+          } else waWin.close();
+        } catch { try { waWin.close(); } catch { /* already closed */ } }
+        waWin = null;
+      }
       showToast(okMsg);
       await load();
       setMsgVersion((v) => v + 1);
       return true;
     } catch (e) {
+      if (waWin) { try { waWin.close(); } catch { /* already closed */ } }
       showToast(apiError(e), "error");
       await load();
       return false;

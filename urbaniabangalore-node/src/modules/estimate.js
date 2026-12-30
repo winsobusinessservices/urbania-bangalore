@@ -329,7 +329,7 @@ r.post('/fares/compare', estimateLimiter, validate(compareSchema), wrap(async (r
 }));
 r.post('/places/reverse', autocompleteLimiter, validate(z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) })), wrap(async (req, res) => ok(res, await reverseGeocode(req.body.lat, req.body.lng))));
 r.post('/places/details', autocompleteLimiter, validate(z.object({ placeId: z.string().min(5).max(255) })), wrap(async (req, res) => ok(res, await placeDetails(req.body.placeId))));
-r.post('/places/autocomplete', autocompleteLimiter, validate(z.object({ input: z.string().min(2).max(120), sessionToken: z.string().max(64).optional() })),
-  wrap(async (req, res) => ok(res, await autocomplete(req.body.input, req.body.sessionToken))));
+r.post('/places/autocomplete', autocompleteLimiter, validate(z.object({ input: z.string().min(2).max(120), sessionToken: z.string().max(64).optional(), near_bangalore: z.boolean().optional() })),
+  wrap(async (req, res) => ok(res, await autocomplete(req.body.input, req.body.sessionToken, { nearBangalore: !!req.body.near_bangalore }))));
 
 export default r;

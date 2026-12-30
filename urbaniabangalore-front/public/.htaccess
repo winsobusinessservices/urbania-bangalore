@@ -5,6 +5,11 @@
   RewriteEngine On
   RewriteBase /
 
+  # Always use the secure https address (also better for Google). Skipped when a proxy in front already did https.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # Single-page app: refreshing /admin, /book, /fleet/1 ... must load index.html.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

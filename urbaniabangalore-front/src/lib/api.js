@@ -49,6 +49,7 @@ export function apiError(err) {
   const d = err.response?.data;
   if (d?.errors?.length) return d.errors.map((e) => `${e.field}: ${e.message}`).join("; ");
   if (d?.message) return d.message;
-  if (!err.response) return "Cannot reach the API server. Is the backend running?";
+  // A real network failure carries .request or an axios code. A plain Error (for example a form check like "Enter the reference") must show its own message.
+  if (!err.response && (err.request || err.code)) return "Cannot reach the API server. Is the backend running?";
   return err.message;
 }

@@ -125,8 +125,8 @@ export function PaymentSection({ b, canManage, run, busy, open, setOpen }) {
             <label className="text-[12px] font-semibold">Date received
               <input className={`${inputCls} mt-[4px]`} type="date" max={today()} value={f.paid_on} onChange={(e) => setF({ ...f, paid_on: e.target.value })} />
             </label>
-            <label className="text-[12px] font-semibold">Transaction reference{f.method === "cash" ? " (optional)" : ""}
-              <input className={`${inputCls} mt-[4px]`} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="UPI / bank transaction number" />
+            <label className="text-[12px] font-semibold">Transaction reference{f.method === "cash" ? " (optional)" : " (required)"}
+              <input className={`${inputCls} mt-[4px]`} value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder={f.method === "cash" ? "Optional, for example a receipt number" : "e.g. UPI transaction ID or bank UTR number"} />
             </label>
             <label className="text-[12px] font-semibold">Notes (optional)
               <input className={`${inputCls} mt-[4px]`} value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} placeholder="e.g. Paid by the company" />

@@ -38,7 +38,9 @@ const site = () => {
 };
 const quoteLink = (b) => `${site()}/quote/${b.reference}?token=${b.access_token}`;
 const inr = (n) => (n != null ? `₹${Number(n).toLocaleString('en-IN')}` : '');
-const api = () => site(); // the website proxies /api, so the same origin serves the invoice link
+// Where the backend answers /api. Same as the website when the website proxies /api; set PUBLIC_API_URL when the backend has its own address
+// (for example https://admin.urbaniabangalore.com), otherwise invoice links in WhatsApp and email give a 404.
+const api = () => (process.env.PUBLIC_API_URL || '').trim().replace(/\/$/, '') || site();
 // doc: 'original' = the invoice issued at confirmation (accepted price only); 'final' = the final trip invoice (completed trips only)
 const invoiceLink = (b, doc = 'original') => `${api()}/api/bookings/${b.reference}/invoice.pdf?token=${b.access_token}${doc === 'original' ? '&doc=original' : ''}`;
 const when = (b) => `${b.start_date instanceof Date ? b.start_date.toISOString().slice(0, 10) : String(b.start_date).slice(0, 10)}${b.start_time ? ` at ${String(b.start_time).slice(0, 5)}` : ''}`;
@@ -72,7 +74,8 @@ const TEMPLATES = {
 let transport;
 async function sendEmail(to, subject, text) {
   const m = mail();
-  transport ??= nodemailer.createTransport({ host: m.host, port: m.port, secure: m.secure, auth: m.user ? { user: m.user, pass: m.pass } : undefined });
+  // Timeouts: a slow or unreachable mail server must not keep a button (payment, confirm...) waiting for minutes.
+  transport ??= nodemailer.createTransport({ host: m.host, port: m.port, secure: m.secure, auth: m.user ? { user: m.user, pass: m.pass } : undefined, connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 15000 });
   await transport.sendMail({ from: m.from, to, subject, text });
 }
 async function queueEmail({ bookingId, recipient, event, text, audience = 'customer' }) {

@@ -15,4 +15,5 @@ export const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 10 },
   fileFilter: (_r, f, cb) => cb(okTypes.has(f.mimetype) ? null : new HttpError(400, 'Only JPG, PNG or WEBP images are allowed'), okTypes.has(f.mimetype)),
 });
-export const publicUrl = (f) => `/uploads/${f.filename}`;
+// With the backend on its own address (PUBLIC_API_URL) the photo link must carry that address, otherwise the website looks for it on itself and gets a 404.
+export const publicUrl = (f) => `${(process.env.PUBLIC_API_URL || '').trim().replace(/\/$/, '')}/uploads/${f.filename}`;

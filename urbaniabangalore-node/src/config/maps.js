@@ -32,12 +32,20 @@ export const textInSouthIndia = (t) => { const s = String(t || '').toLowerCase()
 // rough outer box of the six states (final check for coordinates)
 export const inSouthIndiaBox = (lat, lng) => lat >= 8.0 && lat <= 19.95 && lng >= 74.0 && lng <= 80.4;
 
+// Every journey starts in the Bangalore area (the airport, Electronic City, Whitefield, Hoskote, Nelamangala... are all inside).
+// The drop-off and the stops can be anywhere in South India. Change the radius here if the business area grows.
+export const BANGALORE = { lat: 12.9716, lng: 77.5946 };
+export const START_RADIUS_KM = 60;
+export const START_AREA_TEXT = `Our journeys start in the Bangalore area. Please choose a starting point in or near Bangalore (within ${START_RADIUS_KM} km of the city centre).`;
+
 const hav = (a, b) => {
   const R = 6371, rad = (x) => (x * Math.PI) / 180;
   const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 };
+
+export const inBangaloreArea = (lat, lng) => hav({ lat, lng }, BANGALORE) <= START_RADIUS_KM;
 
 const UA = { 'User-Agent': 'UrbaniaBangaloreBooking/1.0' };
 const timed = (url, opt = {}) => fetch(url, { ...opt, headers: { ...UA, ...(opt.headers || {}) }, signal: AbortSignal.timeout(9000) });
@@ -84,10 +92,30 @@ function checkLegs(stops, legs) {
   });
 }
 
+// Free road-routing servers (same OpenStreetMap data and the same answers). The first that works is used, so one busy
+// server no longer stops a customer from getting a price.
+const OSRM_SERVERS = ['https://router.project-osrm.org/route/v1/driving', 'https://routing.openstreetmap.de/routed-car/route/v1/driving'];
+
+async function osrmOnce(path) {
+  let lastError;
+  for (const base of OSRM_SERVERS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = await timed(`${base}/${path}?overview=full&geometries=polyline&steps=false`);
+        const j = await r.json().catch(() => ({}));
+        if (j.code === 'NoRoute') return { r, j }; // a real answer: no road between the points
+        if (r.ok && j.code === 'Ok' && j.routes?.[0]) return { r, j };
+        lastError = new Error(`osrm ${r.status} ${j.code}`);
+      } catch (e) { lastError = e; }
+      await new Promise((ok) => setTimeout(ok, 400)); // short pause, then try again / next server
+    }
+  }
+  throw lastError ?? new Error('osrm unavailable');
+}
+
 async function osmRoute(stops) {
   const path = stops.map((p) => `${p.lng},${p.lat}`).join(';');
-  const r = await timed(`https://router.project-osrm.org/route/v1/driving/${path}?overview=full&geometries=polyline&steps=false`);
-  const j = await r.json().catch(() => ({}));
+  const { r, j } = await osrmOnce(path);
   if (j.code === 'NoRoute') throw new HttpError(422, 'There is no driving route between the selected locations. Please check them.');
   if (!r.ok || j.code !== 'Ok' || !j.routes?.[0]) throw new Error(`osrm ${r.status} ${j.code}`);
   // a point that is far from every road was probably picked wrongly
@@ -121,9 +149,28 @@ async function googleRoute(stops) {
  * Returns {legs:[{from,to,km,minutes}], totalKm, totalMinutes, polyline, provider}.
  * Fails with a clear message instead of ever returning a guessed or straight-line distance.
  */
+// A road distance does not change from one request to the next, so a worked-out route is remembered for a day.
+// That keeps the free routing servers from being asked the same question again and again.
+const routeCache = new Map();
+const ROUTE_TTL = 24 * 3600 * 1000;
+const routeKey = (stops) => stops.map((p) => `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`).join('|');
+
 export async function computeRoute(rawStops) {
   if (rawStops.length < 2) throw new HttpError(400, 'At least two stops are required');
   const stops = await withCoordinates(rawStops);
+  if (!inBangaloreArea(stops[0].lat, stops[0].lng)) throw new HttpError(422, START_AREA_TEXT); // the first stop is where the journey starts
+  const key = routeKey(stops);
+  const hit = routeCache.get(key);
+  if (hit && hit.at > Date.now() - ROUTE_TTL) {
+    return { ...hit.route, legs: hit.route.legs.map((l, i) => ({ ...l, from: shortName(stops[i]), to: shortName(stops[i + 1]) })) };
+  }
+  const route = await computeRouteUncached(stops);
+  if (routeCache.size > 500) routeCache.delete(routeCache.keys().next().value);
+  routeCache.set(key, { at: Date.now(), route });
+  return route;
+}
+
+async function computeRouteUncached(stops) {
   let route, googleError;
   if (env.googleKey) {
     try { route = await googleRoute(stops); } catch (e) { googleError = e.message; }
@@ -148,20 +195,26 @@ const summarize = (legs, approximate) => ({
   totalMinutes: legs.reduce((s, l) => s + l.minutes, 0),
 });
 
-export async function autocomplete(input, sessionToken) {
+// a square that just contains the Bangalore start area (Google autocomplete can only restrict to a rectangle)
+const bangaloreBox = () => {
+  const dLat = START_RADIUS_KM / 111, dLng = START_RADIUS_KM / (111 * Math.cos((BANGALORE.lat * Math.PI) / 180));
+  return { low: { latitude: BANGALORE.lat - dLat, longitude: BANGALORE.lng - dLng }, high: { latitude: BANGALORE.lat + dLat, longitude: BANGALORE.lng + dLng } };
+};
+
+export async function autocomplete(input, sessionToken, { nearBangalore = false } = {}) {
   if (!env.googleKey) {
-    const local = await localSearch(input);
+    const local = (await localSearch(input)).filter((x) => !nearBangalore || inBangaloreArea(x.lat, x.lng));
     let osm = [];
     const [a, b] = await Promise.allSettled([osmSearch(input), /bangal|bengal/i.test(input) ? [] : osmSearch(`${input} Bangalore`)]);
     // places near Bangalore first, then the rest of India
     osm = [...(a.value ?? []), ...(b.value ?? [])].sort((x, y) => hav(x, { lat: 12.9716, lng: 77.5946 }) - hav(y, { lat: 12.9716, lng: 77.5946 }));
     const seen = new Set(local.map((x) => x.text.toLowerCase()));
-    return [...local, ...osm.filter((x) => !seen.has(x.text.toLowerCase()))].slice(0, 8);
+    return [...local, ...osm.filter((x) => !seen.has(x.text.toLowerCase()) && (!nearBangalore || inBangaloreArea(x.lat, x.lng)))].slice(0, 8);
   }
   const res = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.googleKey },
-    body: JSON.stringify({ input, sessionToken, includedRegionCodes: ['in'], locationRestriction: { rectangle: { low: { latitude: 8.0, longitude: 74.0 }, high: { latitude: 19.95, longitude: 80.4 } } } }),
+    body: JSON.stringify({ input, sessionToken, includedRegionCodes: ['in'], locationRestriction: { rectangle: nearBangalore ? bangaloreBox() : { low: { latitude: 8.0, longitude: 74.0 }, high: { latitude: 19.95, longitude: 80.4 } } } }),
   });
   const j = await res.json();
   if (!res.ok) throw new HttpError(502, 'Place search failed');

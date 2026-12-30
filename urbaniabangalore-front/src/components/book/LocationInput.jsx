@@ -50,8 +50,30 @@ function PinPicker({ label, onUse, onCancel }) {
   );
 }
 
-export function LocationInput({ value, onChange, placeholder = "Search a city or place in South India", disabled = false, id }) {
+// Every journey starts in the Bangalore area (same rule as the server: 60 km around the city centre).
+const BLR_CENTRE = { lat: 12.9716, lng: 77.5946 };
+const START_RADIUS_KM = 60;
+const START_AREA_TEXT = "Our journeys start in the Bangalore area. Please choose a starting point in or near Bangalore.";
+const kmFromBangalore = (lat, lng) => {
+  const rad = (x) => (x * Math.PI) / 180;
+  const h = Math.sin(rad(lat - BLR_CENTRE.lat) / 2) ** 2 + Math.cos(rad(BLR_CENTRE.lat)) * Math.cos(rad(lat)) * Math.sin(rad(lng - BLR_CENTRE.lng) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+};
+
+/** startPoint: this box is where the journey STARTS, so only places in the Bangalore area are accepted. */
+export function LocationInput({ value, onChange: setValue, placeholder = "Search a city or place in South India", disabled = false, id, startPoint = false }) {
   const [text, setText] = useState(value?.name || "");
+  // every chosen place passes through here: a starting point outside the Bangalore area is refused with a clear message
+  const onChange = (s) => {
+    if (startPoint && s && s.lat != null && s.lng != null && kmFromBangalore(s.lat, s.lng) > START_RADIUS_KM) {
+      setText("");
+      setOpen(false);
+      setGeoErr(START_AREA_TEXT);
+      setValue(null);
+      return;
+    }
+    setValue(s);
+  };
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
   const wrap = useRef(null);
@@ -91,7 +113,7 @@ export function LocationInput({ value, onChange, placeholder = "Search a city or
       const mine = ++seq.current;
       setBusy(true);
       try {
-        const res = await api.post("/api/places/autocomplete", { input: q.trim(), sessionToken: session.current });
+        const res = await api.post("/api/places/autocomplete", { input: q.trim(), sessionToken: session.current, near_bangalore: startPoint || undefined });
         if (mine !== seq.current) return; // a newer search is in flight
         setItems(res.data.data || []);
       } catch {

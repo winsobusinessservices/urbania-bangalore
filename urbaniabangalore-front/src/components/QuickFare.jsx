@@ -169,7 +169,7 @@ export function QuickFare() {
                 </select>
               </label>
               <label className={lab + " " + full}>{airDir === "pickup" ? "Drop location" : "Pickup location"}
-                <div className={box}><LocationInput value={addr} onChange={setAddr} placeholder="e.g. Indiranagar, Bangalore" /></div>
+                <div className={box}><LocationInput startPoint={airDir === "drop"} value={addr} onChange={setAddr} placeholder="e.g. Indiranagar, Bangalore" /></div>
               </label>
               <label className={lab}>Date<input className={field} type="date" min={dayStr(0)} value={start} onChange={(e) => setStart(e.target.value)} /></label>
               <label className={lab}>Time (optional)<input className={field} type="time" value={time} onChange={(e) => setTime(e.target.value)} /></label>

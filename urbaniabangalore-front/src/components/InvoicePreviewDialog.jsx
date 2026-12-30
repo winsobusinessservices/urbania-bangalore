@@ -20,6 +20,21 @@ export function InvoicePreviewDialog({ b, run, busy, onClose }) {
   const number = final && inv.final_invoice_number ? inv.final_invoice_number : inv.invoice_number;
   const pdf = apiUrl(`/api/bookings/${b.reference}/invoice.pdf?token=${b.access_token}${final ? "" : "&doc=original"}`);
   const prepared = !!inv.message_prepared_at, sent = !!inv.sent_at;
+
+  // The PDF is fetched and shown from a local copy (blob). Showing the backend's own address inside this page is blocked by
+  // the browser's framing rules when the backend lives on another address, and a blob always works. It also refreshes
+  // after a payment is saved, so the balance on the PDF is current.
+  const [blobUrl, setBlobUrl] = useState("");
+  const [pdfErr, setPdfErr] = useState("");
+  const stamp = (inv.payments || []).map((p) => p.id + ":" + (p.verified_at || "") + (p.voided_at || "")).join(",") + "|" + (inv.sent_at || "") + "|" + inv.total;
+  useEffect(() => {
+    let dead = false, made = "";
+    setPdfErr("");
+    api.get(pdf, { responseType: "blob" })
+      .then((r) => { if (dead) return; made = URL.createObjectURL(new Blob([r.data], { type: "application/pdf" })); setBlobUrl(made); })
+      .catch(() => { if (!dead) setPdfErr("The invoice could not be loaded. Please close this window and try again."); });
+    return () => { dead = true; if (made) URL.revokeObjectURL(made); };
+  }, [pdf, stamp]);
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-[12px] sm:p-[16px]">
       <div className="absolute inset-0 bg-black/45" onClick={onClose} />
@@ -29,8 +44,9 @@ export function InvoicePreviewDialog({ b, run, busy, onClose }) {
           <button type="button" className={linkCls} onClick={onClose}>Close</button>
         </div>
         <div className="relative flex-1 min-h-[420px] bg-[#f4f2ec]">
-          {!loaded && <div className="absolute inset-0 grid place-items-center text-[13px] text-[#67716c]"><Loader2 size={18} className="animate-spin" /></div>}
-          <iframe title="Invoice PDF" src={pdf} onLoad={() => setLoaded(true)} className="w-full h-[62vh] border-0" />
+          {!loaded && !pdfErr && <div className="absolute inset-0 grid place-items-center text-[13px] text-[#67716c]"><Loader2 size={18} className="animate-spin" /></div>}
+          {pdfErr && <p className="absolute inset-0 grid place-items-center text-[13px] text-[#b94c45] m-0 p-[20px] text-center">{pdfErr}</p>}
+          {blobUrl && <iframe title="Invoice PDF" src={blobUrl} onLoad={() => setLoaded(true)} className="w-full h-[62vh] border-0" />}
         </div>
         <div className="px-[20px] py-[14px] border-t border-[#ece9e0] flex items-center gap-[12px] flex-wrap">
           {sent ? (
